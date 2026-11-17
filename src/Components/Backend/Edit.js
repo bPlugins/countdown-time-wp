@@ -29,11 +29,11 @@ const Edit = props => {
 		<div {...blockProps} id={blockProps.id}>
 			<Style attributes={attributes} id={blockProps.id} />
 
-			<Countdown attributes={attributes} Box={Box} closeEl={<Tooltip text='Hide will only work in frontend' placement='top' position='top'>{closeIcon}</Tooltip>} isBackend={true} custom={{ setAttributes }}>
+			<Countdown attributes={attributes} Box={Box} closeEl={<Tooltip text={__('Hide will only work in frontend', 'countdown-time')} placement='top' position='top'>{closeIcon}</Tooltip>} isBackend={true} custom={{ setAttributes }}>
 				<div className='countdownExpired'>
 					<InnerBlocks template={[
 						['core/heading', {
-							content: 'Oops! the offers just expired!',
+							content: __('Oops! the offers just expired!', 'countdown-time'),
 							textAlign: 'center',
 							level: 3,
 							style: {
@@ -42,7 +42,7 @@ const Edit = props => {
 						}],
 
 						['core/paragraph', {
-							content: `But don't worry! we will announce next offer as soon as possible. Stay with us.`,
+							content: __('But don\'t worry! we will announce next offer as soon as possible. Stay with us.', 'countdown-time'),
 							style: {
 								color: { text: '#222' }
 							}

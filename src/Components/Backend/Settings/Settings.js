@@ -220,7 +220,7 @@ const Settings = ({ attributes, setAttributes }) => {
 		</InspectorControls>
 
 		<BlockControls>
-			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('Countdown Time Alignment')} alignmentControls={[
+			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('Countdown Time Alignment', 'countdown-time')} alignmentControls={[
 				{ title: __('Countdown Time in left', 'countdown-time'), align: 'flex-start', icon: 'align-left' },
 				{ title: __('Countdown Time in center', 'countdown-time'), align: 'center', icon: 'align-center' },
 				{ title: __('Countdown Time in right', 'countdown-time'), align: 'flex-end', icon: 'align-right' }
