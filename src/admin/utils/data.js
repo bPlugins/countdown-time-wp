@@ -9,18 +9,14 @@ import thumbnail from '../images/thumbnail.png';
 const slug = 'countdown-time';
 
 export const dashboardInfo = (info) => {
-	const { version, isPremium, hasPro, licenseActiveNonce, startUrl, adminUrl = '', currentUser = null, deleteDataOnUninstall = false, uninstallNonce = '', googleFonts = false, googleFontsNonce = '' } = info;
-
-	const proSuffix = isPremium ? ' Pro' : '';
+	const { version, startUrl, adminUrl = '', currentUser = null, deleteDataOnUninstall = false, uninstallNonce = '', googleFonts = false, googleFontsNonce = '' } = info;
 
 	return {
-		name: `Countdown Timer${proSuffix}`,
-		displayName: `Countdown Timer${proSuffix} - ${__('Animated Countdown for Events or Launches', 'countdown-time')}`,
+		name: 'Countdown Timer',
+		displayName: `Countdown Timer - ${__('Animated Countdown for Events or Launches', 'countdown-time')}`,
 		description: __('Professionally showcase your countdown timer. This plugin adds a new block in the Block Editor by which you can create a professional-looking countdown timer block!', 'countdown-time'),
 		slug,
 		version,
-		isPremium,
-		hasPro,
 		adminUrl,
 		currentUser,
 		// Settings page: the saved values and the nonces of their AJAX saves
@@ -46,7 +42,6 @@ export const dashboardInfo = (info) => {
 			plan_id: 24324,
 			public_key: 'pk_7f62446a2a53154c56c36346db2fa'
 		},
-		licenseActiveNonce,
 		startButton: {
 			label: __('Start Now', 'countdown-time'),
 			url: startUrl
@@ -93,6 +88,7 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>New:</strong> Settings page with <strong>Load Google Fonts</strong> and <strong>Delete data on uninstall</strong>, both off by default. Turning on Delete data on uninstall asks you to type DELETE.',
 				'<strong>Security:</strong> The block\'s style values are checked before they reach the page\'s CSS, and the links on the Plugins screen are escaped.',
 				'<strong>Improvement:</strong> All settings are kept in one place, and your existing settings move over automatically.',
+				'<strong>Improvement:</strong> While Countdown Timer Pro is active, the free plugin pauses itself and says so on the Plugins screen, so the block never loads twice.',
 				'<strong>Improvement:</strong> Uninstalling keeps your settings unless Delete data on uninstall is on, and never removes Countdown Timer Pro\'s saved timers.',
 				'<strong>Improvement:</strong> Pro teaser panels and badges are no longer part of the free plugin, and the Black Friday sale page, banner and Plugins-screen link are removed.',
 				'<strong>Improvement:</strong> Scripts and styles carry the plugin\'s version, so browsers cache them until you update, and the bundled patterns no longer list unused Google Fonts addresses.',

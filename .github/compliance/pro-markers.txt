@@ -9,11 +9,6 @@
 bPlLicenseActivation
 ctppipecheck
 
-# Uninstall setting (CTB\Options, the dashboard toggle)
-ctbSaveUninstallOption
-delete_data_on_uninstall
-deleteDataOnUninstall
-
 # "ctb" post type, its [ctb id=N] shortcode and its list-screen assets (includes/admin/CPT.php)
 manage_ctb_posts_columns
 ctb-admin-post

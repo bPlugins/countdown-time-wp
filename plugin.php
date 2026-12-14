@@ -6,7 +6,7 @@
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Plugin URI: https://bplugins.com/products/countdown-time/
- * License: GPLv3
+ * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: countdown-time
  * Requires at least: 6.5
@@ -16,8 +16,43 @@
 // ABS PATH
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
-if ( function_exists( 'ctb_fs' ) ) {
-	ctb_fs()->set_basename( true, __FILE__ );
+/*
+ * Countdown Timer Pro contains everything this plugin does. While Pro is active this plugin stays idle,
+ * so the block and its settings are never loaded twice. It never deactivates Pro, or itself: the
+ * administrator decides which plugin to keep. Pro usually loads first and defines ctb_fs(); the
+ * active-plugins check covers the cases where this plugin loads first (for example when it is
+ * network-activated). The check is a function without a name, so a second copy can never clash.
+ */
+$ctb_pro_is_active = static function () {
+	$plugins = wp_get_active_and_valid_plugins();
+	if ( is_multisite() ) {
+		$plugins = array_merge( $plugins, wp_get_active_network_plugins() );
+	}
+
+	foreach ( $plugins as $plugin ) {
+		if ( preg_match( '#^countdown-time-(pro|premium)/#', plugin_basename( $plugin ) ) ) {
+			return true;
+		}
+	}
+
+	return false;
+};
+
+if ( function_exists( 'ctb_fs' ) || $ctb_pro_is_active() ) {
+	if ( function_exists( 'ctb_fs' ) ) {
+		ctb_fs()->set_basename( true, __FILE__ );
+	}
+
+	add_action( 'admin_notices', static function () {
+		global $pagenow;
+		if ( 'plugins.php' !== $pagenow || ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+		printf(
+			'<div class="notice notice-info"><p>%s</p></div>',
+			esc_html__( 'Countdown Timer Pro is active, so the free Countdown Timer plugin is paused. Pro includes everything it does, so you can deactivate the free plugin.', 'countdown-time' )
+		);
+	} );
 }else{
 	define( 'CTB_VERSION', '1.4.0' ); // A fixed version, so browsers cache the assets until the plugin is updated
 	define( 'CTB_DIR_URL', plugin_dir_url( __FILE__ ) );
@@ -171,8 +206,6 @@ if ( function_exists( 'ctb_fs' ) ) {
 					id='ctbDashboard'
 					data-info='<?php echo esc_attr( wp_json_encode( [
 						'version' => CTB_VERSION,
-						'isPremium' => function_exists( 'ctb_fs' ) && ctb_fs()->can_use_premium_code(),
-						'hasPro' => false,
 						'adminUrl' => admin_url(),
 						'currentUser' => [
 							'name' => wp_get_current_user()->display_name,
