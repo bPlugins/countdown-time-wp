@@ -1,0 +1,23 @@
+# Identifiers that only Pro code has. If one shows up in the free build, Pro code got bundled
+# into it (WordPress.org guideline 5: no locked features in the free plugin).
+# One Python regex per line; `#` starts a comment. Read by guidelines.py trialware.
+# Add a line whenever a new Pro feature gets a name of its own.
+
+# Licence activation, the Pro switch and the Freemius premium build
+\bCTB_HAS_PRO\b
+\bLicenseActivation\b
+bPlLicenseActivation
+ctppipecheck
+
+# Uninstall setting (CTB\Options, the dashboard toggle)
+ctbSaveUninstallOption
+delete_data_on_uninstall
+deleteDataOnUninstall
+
+# "ctb" post type, its [ctb id=N] shortcode and its list-screen assets (includes/admin/CPT.php)
+manage_ctb_posts_columns
+ctb-admin-post
+\[ctb id=
+
+# Pro patterns in includes/pattern.json
+countdown-cta-\d

@@ -18,9 +18,12 @@
 		"i18n-mo": "wp i18n make-mo languages/",
 		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
 		"plugin-zip": "wp-scripts plugin-zip",
-		"zip": "zip -r countdown-time.zip build includes languages public vendor index.php plugin.php readme.txt",
+		"zip": "zip -r countdown-time.zip build includes languages vendor index.php plugin.php readme.txt",
 		"bundle": "gulp clean && npm run clean:cache && npm run lint && npm run build && npm run i18n && find . -name '.DS_Store' -delete && npm run zip",
-		"fs-deploy": "gulp freemius-deploy"
+		"fs-deploy": "gulp freemius-deploy",
+		"push:testing": "bash bin/push-testing.sh",
+		"release": "bash bin/release.sh",
+		"ship": "bash ../bpl-tools/bin/source-ref.sh check && npm run bundle && bash ../bpl-tools/bin/source-ref.sh stamp && git add -A build languages readme.txt .bpl-tools-ref && (git diff --cached --quiet || git commit -m \"Build $(grep -m1 \"Version:\" plugin.php | sed -E \"s/.*Version: *//\" | tr -d \"\\r \")\") && git push origin development && npm run push:testing"
 	},
 	"dependencies": {
 		"immer": "^10.1.1",
@@ -28,6 +31,7 @@
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.59.1",
+		"@wordpress/babel-plugin-makepot": "^6.53.0",
 		"@wordpress/blob": "^4.36.0",
 		"@wordpress/block-editor": "^14.21.0",
 		"@wordpress/blocks": "^13.10.0",
