@@ -162,6 +162,7 @@ Please report security bugs found in the source code of the Countdown Timer plug
 * **New:** Settings page with **Load Google Fonts** and **Delete data on uninstall**, both off by default. Turning on Delete data on uninstall asks you to type DELETE.
 * **Security:** The block's style values are checked before they reach the page's CSS, and the links on the Plugins screen are escaped.
 * **Improvement:** All settings are kept in one place, and your existing settings move over automatically.
+* **Improvement:** While Countdown Timer Pro is active, the free plugin pauses itself and says so on the Plugins screen, so the block never loads twice.
 * **Improvement:** Uninstalling keeps your settings unless Delete data on uninstall is on, and never removes Countdown Timer Pro's saved timers.
 * **Improvement:** Pro teaser panels and badges are no longer part of the free plugin, and the Black Friday sale page, banner and Plugins-screen link are removed.
 * **Improvement:** Scripts and styles carry the plugin's version, so browsers cache them until you update, and the bundled patterns no longer list unused Google Fonts addresses.

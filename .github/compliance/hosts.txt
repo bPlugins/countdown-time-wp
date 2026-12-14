@@ -13,3 +13,4 @@ freemius.com            # Terms, Privacy and "Powered by Freemius" links in the 
 dashboard.freemius.com  # "recover your license" link on the dashboard's activation screen
 reactrouter.com         # React Router error message text
 bit.ly                  # Immer error message text
+www.youtube.com         # bpl-tools video link builder in the dashboard bundle; the dashboard sets no video (media.video is empty), so nothing links to or loads it

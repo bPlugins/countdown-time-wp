@@ -5,7 +5,7 @@
 # In both load orders: nothing fatal, the block is registered exactly once, and free stays idle while
 # Pro is active (it loads only its main file and the Pro check). With Pro deactivated, free takes over.
 # Countdown Timer: free counts Pro as active when ctb_fs() exists before its main file runs (Pro defines
-# it as it loads), so free stays idle only when Pro loads first. Free first fails the free-idle check.
+# it as it loads) or when a countdown-time-pro/ plugin is in the active list, so free stays idle in both orders.
 #
 #   SLUG=countdown-time MAIN_FILE=plugin.php FREE_BUILD=true BLOCK=ctb/countdown-time bash tests/ci/coexist.sh
 set -uo pipefail
