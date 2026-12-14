@@ -1,11 +1,16 @@
 import { createRoot } from 'react-dom/client';
 
 import { sanitizeHTML } from '../../bpl-tools/utils/common';
+import { setGoogleFonts } from '../../bpl-tools/utils/googleFonts';
 
 import './style.scss';
 import Style from './Components/Common/Style';
 import Countdown from './Components/Common/Countdown';
 import { closeIcon } from './utils/icons';
+import { getGoogleFonts } from './utils/data';
+
+// The Typography fonts' Google Fonts link only after an administrator turned Google Fonts on (var ctbgooglefonts)
+setGoogleFonts(getGoogleFonts());
 
 document.addEventListener('DOMContentLoaded', () => {
 	const countdownEls = document.querySelectorAll('.wp-block-ctb-countdown-time');

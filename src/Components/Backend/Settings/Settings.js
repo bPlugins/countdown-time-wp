@@ -1,10 +1,10 @@
 import { __ } from '@wordpress/i18n';
+import { createInterpolateElement } from '@wordpress/element';
 import { AlignmentToolbar, BlockControls, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, ToggleControl, __experimentalUnitControl as UnitControl, DateTimePicker, SelectControl, PanelRow, TabPanel, RangeControl } from '@wordpress/components';
 
 import { Label, Background, ColorControl, Typography, HelpPanel, BBlocksAds, Notice } from '../../../../../bpl-tools/Components';
 import { BorderControl, SpaceControl, ShadowControl } from '../../../../../bpl-tools/Components/Deprecated';
-import { AdvertiseCard, PremiumBadge, PremiumPanel } from '../../../../../bpl-tools/ProControls';
 import { tabController } from '../../../../../bpl-tools/utils/functions';
 import { pxUnit, perUnit, emUnit, remUnit } from '../../../../../bpl-tools/utils/options';
 import { gradient, primaryColor } from '../../../../../bpl-tools/utils/data';
@@ -101,18 +101,6 @@ const Settings = ({ attributes, setAttributes }) => {
 						<ToggleControl className='mt10' label={__('Show Minutes', 'countdown-time')} checked={isMinutes} onChange={val => setAttributes({ isMinutes: val })} />
 
 						<ToggleControl className='mt10' label={__('Show Seconds', 'countdown-time')} checked={isSeconds} onChange={val => setAttributes({ isSeconds: val })} />
-
-						<Notice status='premium' isIcon={true}>{__('Unlock expired display, hide on zero, and device visibility controls with Premium version.', 'countdown-time')}</Notice>
-					</PanelBody>
-
-
-					<PanelBody title={<>{__('Prefix & Suffix', 'countdown-time')}<PremiumBadge /></>} className='bPlPanelBody' initialOpen={false}>
-						<PremiumPanel title={__('Prefix & Suffix', 'countdown-time')} description={__('Unlock prefix text, suffix button, and alignment direction controls with Premium version.', 'countdown-time')} pricingUrl={pricingUrl} />
-					</PanelBody>
-
-
-					<PanelBody title={<>{__('Additional', 'countdown-time')}<PremiumBadge /></>} className='bPlPanelBody' initialOpen={false}>
-						<PremiumPanel title={__('Additional', 'countdown-time')} description={__('Unlock custom ID, Class, and custom CSS styling with Premium version.', 'countdown-time')} pricingUrl={pricingUrl} />
 					</PanelBody>
 				</>}
 
@@ -163,36 +151,6 @@ const Settings = ({ attributes, setAttributes }) => {
 					</PanelBody> : null}
 
 
-					{isDays && <PanelBody title={<>{__('Days Style', 'countdown-time')}<PremiumBadge /></>} className='bPlPanelBody' initialOpen={false}>
-						<PremiumPanel title={__('Days Style', 'countdown-time')} description={__('Unlock individual styles for Days, Hours, Minutes, and Seconds with Premium version.', 'countdown-time')} pricingUrl={pricingUrl} />
-					</PanelBody>}
-
-
-					{isHours && <PanelBody title={<>{__('Hours Style', 'countdown-time')}<PremiumBadge /></>} className='bPlPanelBody' initialOpen={false}>
-						<PremiumPanel title={__('Hours Style', 'countdown-time')} description={__('Unlock individual styles for Days, Hours, Minutes, and Seconds with Premium version.', 'countdown-time')} pricingUrl={pricingUrl} />
-					</PanelBody>}
-
-
-					{isMinutes && <PanelBody title={<>{__('Minutes Style', 'countdown-time')}<PremiumBadge /></>} className='bPlPanelBody' initialOpen={false}>
-						<PremiumPanel title={__('Minutes Style', 'countdown-time')} description={__('Unlock individual styles for Days, Hours, Minutes, and Seconds with Premium version.', 'countdown-time')} pricingUrl={pricingUrl} />
-					</PanelBody>}
-
-
-					{isSeconds && <PanelBody title={<>{__('Seconds Style', 'countdown-time')}<PremiumBadge /></>} className='bPlPanelBody' initialOpen={false}>
-						<PremiumPanel title={__('Seconds Style', 'countdown-time')} description={__('Unlock individual styles for Days, Hours, Minutes, and Seconds with Premium version.', 'countdown-time')} pricingUrl={pricingUrl} />
-					</PanelBody>}
-
-
-					<PanelBody title={<>{__('Prefix Text', 'countdown-time')}<PremiumBadge /></>} className='bPlPanelBody' initialOpen={false}>
-						<PremiumPanel title={__('Prefix Text', 'countdown-time')} description={__('Unlock prefix text typography and color styling options with Premium version.', 'countdown-time')} pricingUrl={pricingUrl} />
-					</PanelBody>
-
-
-					<PanelBody title={<>{__('Suffix Button', 'countdown-time')}<PremiumBadge /></>} className='bPlPanelBody' initialOpen={false}>
-						<PremiumPanel title={__('Suffix Button', 'countdown-time')} description={__('Unlock suffix button typography, colors, and padding styling options with Premium version.', 'countdown-time')} pricingUrl={pricingUrl} />
-					</PanelBody>
-
-
 					<PanelBody className='bPlPanelBody' title={__('Separator', 'countdown-time')} initialOpen={false}>
 						<ToggleControl label={__('Show Separator', 'countdown-time')} checked={isSep} onChange={val => setAttributes({ isSep: val })} />
 
@@ -208,15 +166,15 @@ const Settings = ({ attributes, setAttributes }) => {
 							<ColorControl label={__('Color:', 'countdown-time')} value={sepColor} onChange={val => setAttributes({ sepColor: val })} defaultColor={primaryColor} />
 						</>}
 					</PanelBody>
-
-
-					<PanelBody title={<>{__('Dismiss Button', 'countdown-time')}<PremiumBadge /></>} className='bPlPanelBody' initialOpen={false}>
-						<PremiumPanel title={__('Dismiss Button', 'countdown-time')} description={__('Unlock dismiss button and custom button color with Premium version.', 'countdown-time')} pricingUrl={pricingUrl} />
-					</PanelBody>
 				</>}
 			</>}</TabPanel>
 
-			<AdvertiseCard planLink={pricingUrl} />
+			{/* One plain line on what Pro adds */}
+			<div className='bPlInspectorInfo'>
+				<Notice className='' status='premium' isIcon={true}>
+					{createInterpolateElement(__('<a>Countdown Timer Pro</a> adds content shown when the timer ends, hiding at zero, mobile and tablet visibility, prefix text, a suffix button, separate styles for each box, a dismiss button, custom ID, class and CSS, more patterns and a shortcode.', 'countdown-time'), { a: <a href={pricingUrl} target='_blank' rel='noopener noreferrer' /> })}
+				</Notice>
+			</div>
 		</InspectorControls>
 
 		<BlockControls>

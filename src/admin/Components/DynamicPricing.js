@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 
 import Button from '../../../../bpl-tools/Components/Button/Button';
-import '../../../../bpl-tools/Admin/lib/fs';
+import { checkoutLinkProps } from '../../../../bpl-tools/Admin/utils/checkout';
 import '../../../../bpl-tools/Admin/Pricing/style.scss';
 
 export const getFeatures = (plans, planId) => {
@@ -139,8 +139,8 @@ const DynamicPricing = ({ pricingInfo, options }) => {
 export default DynamicPricing;
 
 const Plan = ({ pricingInfo, product, price, cycle, options }) => {
-	const { logo, planId, button, featured } = pricingInfo;
-	const { title, id, public_key, icon } = product || {};
+	const { planId, button, featured } = pricingInfo;
+	const { id } = product || {};
 	const { licenses } = price || {};
 
 	const amount = price?.[cycle] + '';
@@ -161,22 +161,7 @@ const Plan = ({ pricingInfo, product, price, cycle, options }) => {
 			<p className='price'>${solidPrice}{cents && <small>.{cents}</small>}</p>
 		</div>
 
-		<Button className={`outline ${isFeatured ? 'white' : ''}`} onClick={e => {
-			e.preventDefault();
-
-			// eslint-disable-next-line no-undef
-			new FS.Checkout({
-				plugin_id: id,
-				plan_id: planId,
-				public_key
-			}).open({
-				image: logo || icon,
-				title,
-				licenses,
-				billing_cycle: cycle,
-				...options
-			});
-		}}>{button.label}</Button>
+		<Button className={`outline ${isFeatured ? 'white' : ''}`} {...checkoutLinkProps(id, planId, { licenses, billing_cycle: cycle, ...options })}>{button.label}</Button>
 
 		<ul className={`wp-block-list features checkList ${isFeatured ? 'whiteCheck' : 'themeCheck'}`}>
 			{getFeatures(product.plans, planId).map((f, i) => <li key={i}>{f}</li>)}

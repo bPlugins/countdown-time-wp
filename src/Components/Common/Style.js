@@ -1,7 +1,15 @@
-import { sanitizeHTML } from '../../../../bpl-tools/utils/common';
+import { sanitizeCSSValue } from '../../../../bpl-tools/utils/common';
 import { getBackgroundCSS, getBorderCSS, getShadowCSS, getSpaceCSS, getTypoCSS } from '../../../../bpl-tools/utils/getCSS';
 
 import { prefix } from '../../utils/data';
+
+// Attribute values reach a <style> element, so each one is checked first (WordPress.org: no CSS injection). A value that
+// isn't valid falls back to the default here; the saved attribute stays as it is.
+const css = value => sanitizeCSSValue(value);
+const oneOf = (value, allowed, fallback) => allowed.includes(value) ? value : fallback;
+const flexValues = ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly', 'start', 'end', 'left', 'right'];
+const sepContent = value => String(value ?? '').replace(/['"\\<>{};]/g, '').slice(0, 10);
+const sepFontSize = value => Number.isFinite(Number(value)) ? Number(value) : 30;
 
 const Style = ({ attributes, id }) => {
 	const { boxPosition, width, background, padding, shadow, alignment, boxBG, boxWidth, boxHeight, boxSpace, boxBorder, boxShadow, digitTypo, digitColor, labelTypo, labelColor, sepType, sepSize, sepColor } = attributes;
@@ -12,48 +20,48 @@ const Style = ({ attributes, id }) => {
 	const timeSl = `${mainSl} .${prefix}`;
 
 	return <style dangerouslySetInnerHTML={{
-		__html: sanitizeHTML(`
+		__html: `
 		${getTypoCSS('', digitTypo)?.googleFontLink}
 		${getTypoCSS('', labelTypo)?.googleFontLink}
 		${getTypoCSS(`${itemSl} .digit`, digitTypo)?.styles}
 		${getTypoCSS(`${itemSl} .label`, labelTypo)?.styles}
 
 		${mainSl}{
-			align-items: ${alignment};
-			justify-content: ${alignment};
+			align-items: ${oneOf(alignment, flexValues, 'center')};
+			justify-content: ${oneOf(alignment, flexValues, 'center')};
 		}
 		${timeSl}{
-			justify-content: 'center';
-			width: ${['0px', '0%', '0em'].includes(width) ? 'auto' : width};
+			justify-content: center;
+			width: ${['0px', '0%', '0em'].includes(width) ? 'auto' : css(width)};
 			${getBackgroundCSS(background)}
-			padding: ${getSpaceCSS(padding)};
-			box-shadow: ${getShadowCSS(shadow)};
+			padding: ${css(getSpaceCSS(padding))};
+			box-shadow: ${css(getShadowCSS(shadow))};
 		}
 		${itemsSl}{
-			justify-content: ${boxPosition};
-			gap: ${boxSpace};
+			justify-content: ${oneOf(boxPosition, flexValues, 'center')};
+			gap: ${css(boxSpace)};
 			margin: 0
 		}
 		${itemSl}{
 			${getBackgroundCSS(boxBG)}
-			width: ${boxWidth};
-			height: ${boxHeight};
+			width: ${css(boxWidth)};
+			height: ${css(boxHeight)};
 			${getBorderCSS(boxBorder)}
-			box-shadow: ${getShadowCSS(boxShadow)};
+			box-shadow: ${css(getShadowCSS(boxShadow))};
 		}
 		${itemSl} .digit{
-			color: ${digitColor};
+			color: ${css(digitColor)};
 		}
 		${itemSl} .label{
-			color: ${labelColor};
+			color: ${css(labelColor)};
 		}
 
 		${itemsSl} .separator::before{
-			content: '${sepType}';
-			font-size: ${sepSize}px;
-			color: ${sepColor};
+			content: '${sepContent(sepType)}';
+			font-size: ${sepFontSize(sepSize)}px;
+			color: ${css(sepColor)};
 		}
-		`).replace(/\s+/g, ' ')
+		`.replace(/\s+/g, ' ')
 	}} />
 }
 export default Style;

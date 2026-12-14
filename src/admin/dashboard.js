@@ -4,17 +4,31 @@ import './dashboard.scss';
 import App from './Components/App';
 import { dashboardInfo } from './utils/data';
 
-document.addEventListener('DOMContentLoaded', () => {
-	const dashboardEl = document.getElementById('ctbDashboard');
+// Reads the JSON printed on the container, renders into it, then removes the attribute
+const mount = (id, render) => {
+	const el = document.getElementById(id);
 
-	// Freemius opt-in/licence screens render on this page in place of the dashboard container
-	if (!dashboardEl) {
+	// Freemius opt-in/licence screens render on this page in place of the container
+	if (!el) {
 		return;
 	}
 
-	const info = JSON.parse(dashboardEl.dataset.info);
+	let info = {};
+	try {
+		const raw = el.dataset.info;
+		if (raw && raw !== 'undefined' && raw !== '') {
+			info = JSON.parse(raw);
+		}
+	} catch (e) {
+		// eslint-disable-next-line no-console
+		console.warn('Countdown Timer: Invalid data JSON', e);
+	}
 
-	createRoot(dashboardEl).render(<App {...dashboardInfo(info)} />);
+	createRoot(el).render(render(info));
 
-	dashboardEl.removeAttribute('data-info');
+	el.removeAttribute('data-info');
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+	mount('ctbDashboard', info => <App {...dashboardInfo(info)} />);
 });

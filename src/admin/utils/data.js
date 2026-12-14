@@ -2,38 +2,14 @@ import { __ } from '@wordpress/i18n';
 
 import { gutenbergTabIcon } from './icons';
 
+// Bundled with the plugin, so the dashboard loads no image from another server
+import logo from '../images/icon.png';
+import thumbnail from '../images/thumbnail.png';
+
 const slug = 'countdown-time';
 
-export const bfcmBannerInfo = {
-	pluginName: 'Countdown Timer',
-	slug,
-	brandName: 'COUNTDOWN TIMER',
-	logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`,
-	badgeText: __('Save 45%', 'countdown-time'),
-	heading: __('Black Friday Sale: Upgrade to Countdown Timer Pro', 'countdown-time'),
-	description: __('Get 45% off on Countdown Timer Pro this Black Friday!<br />Unlock expired content display, hide-at-zero, prefix & suffix buttons, and shortcodes.', 'countdown-time'),
-	features: [
-		__('Expired Content Display', 'countdown-time'),
-		__('Hide at Zero', 'countdown-time'),
-		__('Prefix Text & Suffix Button', 'countdown-time'),
-		__('Shortcode Integration', 'countdown-time')
-	],
-	ctaText: __('Unlock PRO Features →', 'countdown-time'),
-	ctaUrl: `https://bplugins.com/products/${slug}/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026`,
-	endDate: '2026-12-05T23:59:59',
-	colors: {
-		brandBg: 'linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%)',
-		brandBorder: '#ddd6fe',
-		brandColor: '#5b21b6',
-		badgeBg: '#f3e8ff',
-		badgeColor: '#6d28d9',
-		buttonBg: '#7c3aed',
-		buttonColor: '#ffffff'
-	}
-};
-
 export const dashboardInfo = (info) => {
-	const { version, isPremium, isBFCMDismissed = false, dismissNonce = '', hasPro, licenseActiveNonce, startUrl, adminUrl = '', currentUser = null } = info;
+	const { version, isPremium, hasPro, licenseActiveNonce, startUrl, adminUrl = '', currentUser = null, deleteDataOnUninstall = false, uninstallNonce = '', googleFonts = false, googleFontsNonce = '' } = info;
 
 	const proSuffix = isPremium ? ' Pro' : '';
 
@@ -44,18 +20,18 @@ export const dashboardInfo = (info) => {
 		slug,
 		version,
 		isPremium,
-		isBFCMDismissed,
-		dismissNonce,
-		bfcmBanner: bfcmBannerInfo,
 		hasPro,
 		adminUrl,
 		currentUser,
+		// Settings page: the saved values and the nonces of their AJAX saves
+		deleteDataOnUninstall,
+		uninstallNonce,
+		googleFonts,
+		googleFontsNonce,
 		displayOurPlugins: true,
 		media: {
-			logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-			banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-			thumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`,
-			// proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
+			logo,
+			thumbnail,
 			video: '',
 			isYoutube: true
 		},
@@ -109,6 +85,20 @@ export const welcomeInfo = (adminUrl) => ({
 		]
 	},
 	changelogs: [
+		{
+			version: '1.4.0 - 14 Dec 2026',
+			type: 'security',
+			list: [
+				'<strong>Privacy:</strong> Nothing is loaded from other servers until you allow it. Google Fonts are off by default, the dashboard\'s logo and images are bundled, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.',
+				'<strong>New:</strong> Settings page with <strong>Load Google Fonts</strong> and <strong>Delete data on uninstall</strong>, both off by default. Turning on Delete data on uninstall asks you to type DELETE.',
+				'<strong>Security:</strong> The block\'s style values are checked before they reach the page\'s CSS, and the links on the Plugins screen are escaped.',
+				'<strong>Improvement:</strong> All settings are kept in one place, and your existing settings move over automatically.',
+				'<strong>Improvement:</strong> Uninstalling keeps your settings unless Delete data on uninstall is on, and never removes Countdown Timer Pro\'s saved timers.',
+				'<strong>Improvement:</strong> Pro teaser panels and badges are no longer part of the free plugin, and the Black Friday sale page, banner and Plugins-screen link are removed.',
+				'<strong>Improvement:</strong> Scripts and styles carry the plugin\'s version, so browsers cache them until you update, and the bundled patterns no longer list unused Google Fonts addresses.',
+				'<strong>Improvement:</strong> The readme lists every external service the plugin can contact and how to build the plugin from its source.'
+			]
+		},
 		{
 			version: '1.3.4 - 17 Nov 2026',
 			type: 'new',
@@ -168,7 +158,7 @@ export const welcomeInfo = (adminUrl) => ({
 		__('Show content when the timer expires', 'countdown-time'),
 		__('Toggle visibility on mobile and tablet', 'countdown-time'),
 		__('Add prefix text and suffix buttons', 'countdown-time'),
-		__('Advanced typography and color styling options', 'countdown-time'),
+		__('Typography and colors for the prefix text and suffix button', 'countdown-time'),
 		__('Control layout direction and single styles', 'countdown-time')
 	]
 })
@@ -267,7 +257,7 @@ export const demoInfo = {
 }
 
 export const pricingInfo = {
-	logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`, // Optional
+	logo, // Optional
 	pluginId: 14562,
 	planId: 24324,
 	licenses: [
@@ -282,4 +272,68 @@ export const pricingInfo = {
 		selected: 3, // choose from licenses item
 		text: __('Best Value', 'countdown-time')
 	}
+}
+
+// The plans and prices, bundled so the Pricing and Feature Comparison pages request nothing (WordPress.org guidelines 7 and 9).
+// Same shape as the bPlugins products API returns for product 14562; the feature lists follow readme.txt (Features / Pro Features).
+export const productInfo = {
+	id: 14562,
+	plans: [
+		{
+			id: 24323,
+			name: 'free',
+			title: 'Free',
+			description: null,
+			features: [
+				{ title: __('Choose from 4 distinct templates for different presentations', 'countdown-time') },
+				{ title: __('Responsive for the mobile devices', 'countdown-time') },
+				{ title: __('Toggle the visibility of labels, days, hours, minutes, and seconds', 'countdown-time') },
+				{ title: __('Configure width, background, padding, and shadow for the countdown wrapper', 'countdown-time') },
+				{ title: __('Define background, width, height, border, and shadow settings for the countdown boxes', 'countdown-time') },
+				{ title: __('Adjust typography and color for the digit and label elements', 'countdown-time') },
+				{ title: __('Display separators and configure type, size, and color settings', 'countdown-time') },
+				{ title: __('Predefined patterns for expanding the variety of styles', 'countdown-time') }
+			]
+		},
+		{
+			id: 24324,
+			name: 'pro',
+			title: 'Pro',
+			description: null,
+			pricing: [
+				{ licenses: 1, lifetime: 29.99 },
+				{ licenses: 3, lifetime: 79.99 },
+				{ licenses: null, lifetime: 199.99 }
+			],
+			features: [
+				{ title: __('Choose from 4 distinct templates for different presentations', 'countdown-time') },
+				{ title: __('Responsive for the mobile devices', 'countdown-time') },
+				{ title: __('Toggle the countdown timer visibility on tablet and mobile devices', 'countdown-time') },
+				{ title: __('Toggle the visibility of labels, days, hours, minutes, and seconds', 'countdown-time') },
+				{ title: __('Configure width, background, padding, and shadow for the countdown wrapper', 'countdown-time') },
+				{ title: __('Define background, width, height, border, and shadow settings for the countdown boxes', 'countdown-time') },
+				{ title: __('Apply different background, digit and label colors to each box', 'countdown-time') },
+				{ title: __('Adjust typography and color for the digit and label elements', 'countdown-time') },
+				{ title: __('Display separators and configure type, size, and color settings', 'countdown-time') },
+				{ title: __('Predefined patterns for expanding the variety of styles', 'countdown-time') },
+				{ title: __('Additional patterns for expanding the variety of countdown styles', 'countdown-time') },
+				{ title: __('Show content after the countdown timer has elapsed', 'countdown-time') },
+				{ title: __('Conceal the box when the countdown timer reaches 0', 'countdown-time') },
+				{ title: __('Display text before the countdown timer', 'countdown-time') },
+				{ title: __('Typography and color for the prefix text', 'countdown-time') },
+				{ title: __('Show a button after the countdown timer', 'countdown-time') },
+				{ title: __('Typography, text and background colors, and padding for the suffix button', 'countdown-time') },
+				{ title: __('Show the prefix and suffix content in a row or a column', 'countdown-time') },
+				{ title: __('A button to dismiss/hide the countdown timer', 'countdown-time') },
+				{ title: __('Shortcode for flexible use across various locations', 'countdown-time') }
+			]
+		}
+	]
+};
+
+export const settingsInfo = {
+	ajaxAction: 'ctbSaveUninstallOption',
+	cleanupItems: [
+		__('Plugin settings, including Load Google Fonts', 'countdown-time')
+	]
 }

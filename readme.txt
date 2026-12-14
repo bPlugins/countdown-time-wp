@@ -3,8 +3,8 @@ Contributors: bplugins, abuhayat, charlescormier, freemius
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, countdown timer blocks, timer, count time, event date
 Requires at least: 6.5
-Tested up to: 7.1
-Stable tag: 1.3.4
+Tested up to: 7.2
+Stable tag: 1.4.0
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -157,6 +157,16 @@ Please report security bugs found in the source code of the Countdown Timer plug
 
 == Changelog ==
 
+= 1.4.0 - 14 Dec 2026 =
+* **Privacy:** Nothing is loaded from other servers until you allow it. Google Fonts are off by default, the dashboard's logo and images are bundled, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.
+* **New:** Settings page with **Load Google Fonts** and **Delete data on uninstall**, both off by default. Turning on Delete data on uninstall asks you to type DELETE.
+* **Security:** The block's style values are checked before they reach the page's CSS, and the links on the Plugins screen are escaped.
+* **Improvement:** All settings are kept in one place, and your existing settings move over automatically.
+* **Improvement:** Uninstalling keeps your settings unless Delete data on uninstall is on, and never removes Countdown Timer Pro's saved timers.
+* **Improvement:** Pro teaser panels and badges are no longer part of the free plugin, and the Black Friday sale page, banner and Plugins-screen link are removed.
+* **Improvement:** Scripts and styles carry the plugin's version, so browsers cache them until you update, and the bundled patterns no longer list unused Google Fonts addresses.
+* **Improvement:** The readme lists every external service the plugin can contact and how to build the plugin from its source.
+
 = 1.3.4 - 17 Nov 2026 =
 * **Improvement:** Fix minor issues.
 
@@ -260,10 +270,61 @@ Please report security bugs found in the source code of the Countdown Timer plug
 * Initial Release.
 
 
+== External services ==
+
+This plugin can connect to the services below. Each one is contacted only after the action described for it, and none of them is contacted when the plugin is simply installed and active.
+
+= Google Fonts (fonts.googleapis.com and fonts.gstatic.com) =
+Off by default. Fonts load from Google only after an administrator turns on **Load Google Fonts** on the Settings page of the plugin's dashboard (Tools > Countdown Timer > Settings), and only for a countdown timer that has a font chosen in its Digit or Label Typography. While it is off, nothing is requested from Google and a chosen font shows only if your theme or the visitor's device has it.
+
+* **When:** Only while Load Google Fonts is on, when a page that shows such a countdown timer is opened, in the editor and on your site.
+* **Data sent:** The browser of the person viewing the page requests the font from Google, which receives the font name, their IP address, and their browser details.
+* **Terms of service:** https://developers.google.com/fonts/terms
+* **Privacy policy:** https://policies.google.com/privacy
+
+= Usage tracking (Freemius Lite: wp.freemius.com and api.bplugins.com) =
+Optional and off by default. After activation an administrator sees an opt-in screen; nothing about your site is sent if they click **Skip**. They can opt out later from the plugin's row on the Plugins screen.
+
+* **When:** Only after an administrator clicks **Allow & Continue** on the opt-in screen. Their browser then sends the opt-in to wp.freemius.com. From then on your web server contacts api.bplugins.com (which passes it on to Freemius, the service bPlugins sells the Pro plugin through) right after the opt-in, each time the plugin is activated or deactivated, and when an administrator changes the tracking permissions or opts out.
+* **Data sent:** With the opt-in: the administrator's name and email address, the site's name, site address and admin address, the WordPress, PHP, plugin and SDK versions, an anonymous ID for the site, and whether they allowed marketing emails. With each activation, deactivation, permissions change or opt-out: the site address, the plugin and SDK versions, the anonymous ID and the site's Freemius install ID and access keys.
+* **Opt-in screen:** it uses only images bundled with the plugin, so opening it contacts no other site.
+* **Terms of service:** https://bplugins.com/terms-of-service/ and https://freemius.com/terms/
+* **Privacy policy:** https://bplugins.com/privacy-policy/ and https://freemius.com/privacy/
+
+= Freemius checkout (checkout.freemius.com) =
+Processes the purchase when you buy the Pro plugin. The buy buttons on the **Pricing** and **Feature Comparison** pages of the plugin's dashboard (Tools > Countdown Timer, administrators only) open the checkout in a new browser tab. The plan details on those pages are bundled with the plugin, and the plugin loads no Freemius script for this.
+
+* **When:** Only when an administrator clicks a buy button.
+* **Data sent:** The plan and number of sites chosen, and what is typed into the checkout (such as name, email address and payment details), which goes directly to Freemius. The browser opens the checkout, so Freemius also receives the IP address and browser details.
+* **Terms of service:** https://freemius.com/terms/
+* **Privacy policy:** https://freemius.com/privacy/
+
+= Demo and documentation site (ctb.bplugins.com) =
+The **Demos** page and the help links of the plugin's dashboard and block settings link to demos and documentation. The plugin itself loads nothing from this site; a link opens it in a new browser tab.
+
+* **When:** Only when an administrator clicks a demo or documentation link.
+* **Data sent:** The browser opens the page, so the site receives the IP address and browser details. Nothing from your site is sent.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
+
+
 == Source Code ==
 
-You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
-[**Countdown Timer on GitHub**](https://github.com/bPlugins/countdown-time-wp)
+The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `webpack.config.js` and `babel.config.js`) are public on GitHub:
+
+* **Plugin source code:** [https://github.com/bPlugins/countdown-time-wp](https://github.com/bPlugins/countdown-time-wp)
+* **Source of each release:** every release from 1.4.0 on has a [tag](https://github.com/bPlugins/countdown-time-wp/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.0.0](https://github.com/bPlugins/bpl-tools/tree/v3.0.0)
+* **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.2](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.2). Its `src` folder holds the source of `vendor/freemius-lite/build`.
+
+To build it yourself, with Node.js 20.19 or later:
+
+1. Download or clone both repositories above, at the tag of this version for the plugin and the named version for `bpl-tools`, and put the `countdown-time` and `bpl-tools` folders side by side in the same parent folder.
+2. In `bpl-tools`, run `npm install --legacy-peer-deps`.
+3. In `countdown-time`, run `npm install`, then `npm run build`.
+4. The compiled files are written to `build`.
+
+You can also report bugs and contribute on GitHub.
 
 
 == Third-Party Libraries ==
@@ -275,10 +336,21 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **GitHub:** [https://github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
 * **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Purpose:** Provides an opt-in consent form for usage tracking and analytics to help improve the plugin. No data is sent before explicit user consent.
-* **External Services:** Communicates with `api.bplugins.com` (activation events) and `wp.freemius.com` (opt-in processing) only after user opt-in. See [bPlugins Privacy Policy](https://bplugins.com/privacy-policy/) and [Freemius Privacy Policy](https://freemius.com/privacy/).
+* **External Services:** Communicates with `api.bplugins.com` (activation events) and `wp.freemius.com` (opt-in processing) only after user opt-in; see "Usage tracking" under External services above.
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+* Version: 3.0.0 – https://github.com/bPlugins/bpl-tools/tree/v3.0.0
+* External Services: None of its own in this plugin. The services the dashboard can open are listed under External services above.
+
+= React Router =
+* Source / GitHub: https://github.com/remix-run/react-router
+* License: MIT – https://github.com/remix-run/react-router/blob/main/LICENSE.md
+* Purpose: Page navigation inside the plugin's admin dashboard.
+
+= Immer =
+* Source / GitHub: https://github.com/immerjs/immer
+* License: MIT – https://github.com/immerjs/immer/blob/main/LICENSE
+* Purpose: Immutable state updates in the block settings (bundled through bpl-tools).

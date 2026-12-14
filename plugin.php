@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Countdown Timer
  * Description: Display your events date into a timer to your visitor with countdown time block
- * Version: 1.3.4
+ * Version: 1.4.0
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Plugin URI: https://bplugins.com/products/countdown-time/
@@ -10,7 +10,6 @@
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: countdown-time
  * Requires at least: 6.5
- * Tested up to: 7.1
  * Requires PHP: 7.4
  */
 
@@ -20,11 +19,12 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 if ( function_exists( 'ctb_fs' ) ) {
 	ctb_fs()->set_basename( true, __FILE__ );
 }else{
-	define( 'CTB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '1.3.4' );
+	define( 'CTB_VERSION', '1.4.0' ); // A fixed version, so browsers cache the assets until the plugin is updated
 	define( 'CTB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'CTB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
 	require_once CTB_DIR_PATH . 'includes/fs-lite.php';
+	require_once CTB_DIR_PATH . 'includes/Options.php';
 	require_once CTB_DIR_PATH . 'includes/admin/SubMenu.php';
 	require_once CTB_DIR_PATH . 'includes/Patterns.php';
 
@@ -43,7 +43,6 @@ if ( function_exists( 'ctb_fs' ) ) {
 				add_action( 'enqueue_block_editor_assets', [$this, 'enqueueBlockEditorAssets'] );
 
 				add_filter( 'plugin_action_links', [$this, 'pluginActionLinks'], 10, 2 );
-				add_action( 'wp_ajax_ctb_dismiss_bfcm_banner', [$this, 'ajaxDismissBFCM'] );
 				add_filter( 'default_title', [$this, 'defaultTitle'], 10, 2 );
 				add_filter( 'default_content', [$this, 'defaultContent'], 10, 2 );
 			}
@@ -85,66 +84,6 @@ if ( function_exists( 'ctb_fs' ) ) {
 			}
 
 			/**
-			 * Checks whether the current user has dismissed the BFCM promotion in ctb_options.
-			 *
-			 * @param int $user_id
-			 * @return bool
-			 */
-			public static function isBFCMPromotionDismissed( $user_id = 0 ) {
-				if ( ! $user_id ) {
-					$user_id = get_current_user_id();
-				}
-				if ( ! $user_id ) {
-					return false;
-				}
-				$options   = get_option( 'ctb_options', [] );
-				$dismissed = isset( $options['bfcm_2026_dismissed'] ) && is_array( $options['bfcm_2026_dismissed'] )
-					? $options['bfcm_2026_dismissed']
-					: [];
-				return in_array( (int) $user_id, array_map( 'intval', $dismissed ), true );
-			}
-
-			/**
-			 * Records the user dismissal inside the ctb_options array in wp_options.
-			 *
-			 * @param int $user_id
-			 * @return bool
-			 */
-			public static function dismissBFCMPromotion( $user_id = 0 ) {
-				if ( ! $user_id ) {
-					$user_id = get_current_user_id();
-				}
-				if ( ! $user_id ) {
-					return false;
-				}
-				$options = get_option( 'ctb_options', [] );
-				if ( ! is_array( $options ) ) {
-					$options = [];
-				}
-				$dismissed = isset( $options['bfcm_2026_dismissed'] ) && is_array( $options['bfcm_2026_dismissed'] )
-					? array_map( 'intval', $options['bfcm_2026_dismissed'] )
-					: [];
-				$user_id = (int) $user_id;
-				if ( ! in_array( $user_id, $dismissed, true ) ) {
-					$dismissed[] = $user_id;
-					$options['bfcm_2026_dismissed'] = array_values( array_unique( $dismissed ) );
-					update_option( 'ctb_options', $options );
-				}
-				return true;
-			}
-
-			/**
-			 * Handles AJAX request to dismiss the BFCM promotional banner.
-			 *
-			 * @return void
-			 */
-			public function ajaxDismissBFCM() {
-				check_ajax_referer( 'ctb_dismiss_bfcm', 'nonce' );
-				self::dismissBFCMPromotion();
-				wp_send_json_success();
-			}
-
-			/**
 			 * Add custom links to the plugin action links on the plugins page.
 			 *
 			 * @param array		$links	Action links array.
@@ -155,20 +94,7 @@ if ( function_exists( 'ctb_fs' ) ) {
 				if( plugin_basename( __FILE__ ) === $file ) {
 					$helpDemosLink = admin_url( 'tools.php?page=countdown-time#/welcome' );
 
-					$links['help-and-demos'] = sprintf( '<a href="%s" style="%s">%s</a>', $helpDemosLink, 'color:#FF7A00;font-weight:bold', __( 'Help & Demos', 'countdown-time' ) );
-
-					$isExpired = time() > strtotime( '2026-12-05 23:59:59' );
-					$isPremium = function_exists( 'ctb_fs' ) && ctb_fs()->can_use_premium_code();
-
-					if ( ! $isExpired && ! $isPremium ) {
-						$bfcmUrl = 'https://bplugins.com/products/countdown-time/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
-						$links['bfcm-deal'] = sprintf(
-							'<a href="%s" style="%s" target="_blank" rel="noopener noreferrer">%s</a>',
-							esc_url( $bfcmUrl ),
-							'color: #dc2626; font-weight: 700;',
-							__( 'Upgrade to Pro & Save 45% This BFCM!', 'countdown-time' )
-						);
-					}
+					$links['help-and-demos'] = sprintf( '<a href="%s" style="%s">%s</a>', esc_url( $helpDemosLink ), 'color:#FF7A00;font-weight:bold', esc_html__( 'Help & Demos', 'countdown-time' ) );
 				}
 	
 				return $links;
@@ -185,6 +111,12 @@ if ( function_exists( 'ctb_fs' ) ) {
 				// Core registers block.json scripts without a path, so local JSONs need this explicitly
 				wp_set_script_translations( 'ctb-countdown-time-editor-script', 'countdown-time', CTB_DIR_PATH . 'languages' );
 				wp_set_script_translations( 'ctb-countdown-time-view-script', 'countdown-time', CTB_DIR_PATH . 'languages' );
+
+				// Whether a font chosen in the Digit or Label Typography may load from Google Fonts: off until an administrator
+				// turns on "Load Google Fonts" (Settings page). `var`, so a page that loads both scripts doesn't declare it twice.
+				$data = 'var ctbgooglefonts = ' . wp_json_encode( \CTB\Options::googleFonts() ) . ';';
+				wp_add_inline_script( 'ctb-countdown-time-editor-script', $data, 'before' );
+				wp_add_inline_script( 'ctb-countdown-time-view-script', $data, 'before' );
 			}
 
 			/**
@@ -222,7 +154,11 @@ if ( function_exists( 'ctb_fs' ) ) {
 			 * @return void
 			 */
 			public function enqueueBlockEditorAssets(){
-				wp_add_inline_script( 'ctb-countdown-time-editor-script', 'const ctbpricingurl = "'. admin_url( 'tools.php?page=countdown-time#/pricing' ) .'";', 'before' );
+				wp_add_inline_script( 'ctb-countdown-time-editor-script', 'const ctbpricingurl = ' . wp_json_encode( admin_url( 'tools.php?page=countdown-time#/pricing' ) ) . ';', 'before' );
+
+				// Where an administrator can turn Google Fonts on, shown by the Typography control while they are off
+				$fonts_url = ! \CTB\Options::googleFonts() && current_user_can( 'manage_options' ) ? admin_url( 'tools.php?page=countdown-time#/settings' ) : '';
+				wp_add_inline_script( 'ctb-countdown-time-editor-script', 'var ctbgooglefontsurl = ' . wp_json_encode( $fonts_url ) . ';', 'before' );
 			}
 
 			/**
@@ -236,14 +172,17 @@ if ( function_exists( 'ctb_fs' ) ) {
 					data-info='<?php echo esc_attr( wp_json_encode( [
 						'version' => CTB_VERSION,
 						'isPremium' => function_exists( 'ctb_fs' ) && ctb_fs()->can_use_premium_code(),
-						'isBFCMDismissed' => self::isBFCMPromotionDismissed(),
-						'dismissNonce' => wp_create_nonce( 'ctb_dismiss_bfcm' ),
 						'hasPro' => false,
 						'adminUrl' => admin_url(),
 						'currentUser' => [
 							'name' => wp_get_current_user()->display_name,
 						],
-						'startUrl' => admin_url( 'post-new.php?post_type=page&title=Countdown&content=' . rawurlencode( '<!-- wp:ctb/countdown-time /-->' ) . '&nonce=' . wp_create_nonce( 'ctbCreatePage' ) )
+						'startUrl' => admin_url( 'post-new.php?post_type=page&title=Countdown&content=' . rawurlencode( '<!-- wp:ctb/countdown-time /-->' ) . '&nonce=' . wp_create_nonce( 'ctbCreatePage' ) ),
+						// Settings page: the saved values and the nonces of their AJAX saves
+						'deleteDataOnUninstall' => \CTB\Options::deleteDataOnUninstall(),
+						'uninstallNonce' => wp_create_nonce( 'ctbSaveUninstallOption' ),
+						'googleFonts' => \CTB\Options::googleFonts(),
+						'googleFontsNonce' => wp_create_nonce( 'ctbSaveGoogleFonts' ),
 					] ) ); ?>'
 				></div>
 			<?php }
