@@ -1,0 +1,15 @@
+# Outside hosts the shipped code mentions but never contacts: links a person may click, and
+# strings inside bundled libraries. Every other host must be described under
+# "== External services ==" in readme.txt. Read by guidelines.py hosts.
+#
+# Only add a host here when nothing requests it: no fetch, no wp_remote_*, no <script>, <img>,
+# <iframe> or CSS url() that loads on its own.
+# `*.example.com` covers example.com and its subdomains.
+
+www.gnu.org             # License URI in the plugin header and the readme
+facebook.com            # "Join the community" link on the dashboard
+wordpress.org           # dashboard and editor links (plugin page, support forum, "leave a review"), opened only on click
+freemius.com            # Terms, Privacy and "Powered by Freemius" links in the opt-in form and the dashboard
+dashboard.freemius.com  # "recover your license" link on the dashboard's activation screen
+reactrouter.com         # React Router error message text
+bit.ly                  # Immer error message text
