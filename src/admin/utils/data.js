@@ -81,6 +81,17 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
+			version: '1.4.1 - 15 Dec 2026',
+			type: 'update',
+			list: [
+				'<strong>Fix:</strong> Only the translation template ships. The empty English translation files are gone, so translations come from translate.wordpress.org.',
+				'<strong>Fix:</strong> While Countdown Timer Pro is active, the free plugin only pauses: it no longer registers itself with Pro\'s Freemius SDK, and the notice on the Plugins screen can be dismissed.',
+				'<strong>Improvement:</strong> The dashboard\'s scripts load only on the plugin\'s own page.',
+				'<strong>Improvement:</strong> The settings option of earlier versions is kept for one more release, so an older Countdown Timer Pro still finds your uninstall choice.',
+				'<strong>Improvement:</strong> Readme: the block\'s category name, Pro\'s custom ID, class and CSS, and a secure licence link.'
+			]
+		},
+		{
 			version: '1.4.0 - 14 Dec 2026',
 			type: 'security',
 			list: [
@@ -93,6 +104,14 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Improvement:</strong> Pro teaser panels and badges are no longer part of the free plugin, and the Black Friday sale page, banner and Plugins-screen link are removed.',
 				'<strong>Improvement:</strong> Scripts and styles carry the plugin\'s version, so browsers cache them until you update, and the bundled patterns no longer list unused Google Fonts addresses.',
 				'<strong>Improvement:</strong> The readme lists every external service the plugin can contact and how to build the plugin from its source.'
+			]
+		},
+		{
+			version: '1.3.5 - 02 Dec 2026',
+			type: 'update',
+			list: [
+				'<strong>Improvement:</strong> Admin dashboard and plugin page links updated.',
+				'<strong>Improvement:</strong> Fix minor issues.'
 			]
 		},
 		{

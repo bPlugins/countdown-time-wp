@@ -1,6 +1,6 @@
 <?php
 /**
- * ctbOptions: defaults, the one-time migration of ctb_options, the two Settings saves and uninstall.php.
+ * ctbOptions: defaults, the one-time copy of ctb_options, the two Settings saves and uninstall.php.
  *
  * @package CTB
  */
@@ -60,7 +60,7 @@ class OptionsTest extends WP_Ajax_UnitTestCase {
 	}
 
 	/**
-	 * ctb_options moves into ctbOptions once, with camelCase keys, and is deleted.
+	 * ctb_options is copied into ctbOptions once, with camelCase keys, and kept for one more release.
 	 */
 	public function test_migrates_the_old_option_once() {
 		update_option( 'ctb_options', [
@@ -73,7 +73,7 @@ class OptionsTest extends WP_Ajax_UnitTestCase {
 		$this->assertTrue( $options['deleteDataOnUninstall'] );
 		$this->assertFalse( $options['googleFonts'] );
 		$this->assertArrayNotHasKey( 'bfcmDismissed', $options, 'The removed sale banner\'s dismissals are not carried over' );
-		$this->assertFalse( get_option( 'ctb_options' ), 'The old option is deleted' );
+		$this->assertIsArray( get_option( 'ctb_options' ), 'The old option is kept for an older copy of the other edition' );
 		$this->assertIsArray( get_option( 'ctbOptions' ), 'ctbOptions is saved' );
 
 		// A later ctb_options (e.g. an old copy of the plugin) doesn't overwrite ctbOptions

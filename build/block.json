@@ -4,7 +4,7 @@
   "name": "ctb/countdown-time",
   "title": "Countdown Time",
   "description": "Display events date into a timer.",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "category": "CTBlock",
   "keywords": [
     "countdown timer block",

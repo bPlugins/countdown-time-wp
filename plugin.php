@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Countdown Timer
  * Description: Display your events date into a timer to your visitor with countdown time block
- * Version: 1.4.0
+ * Version: 1.4.1
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Plugin URI: https://bplugins.com/products/countdown-time/
@@ -24,13 +24,14 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
  * network-activated). The check is a function without a name, so a second copy can never clash.
  */
 $ctb_pro_is_active = static function () {
-	$plugins = wp_get_active_and_valid_plugins();
+	$plugins = (array) get_option( 'active_plugins', [] );
 	if ( is_multisite() ) {
-		$plugins = array_merge( $plugins, wp_get_active_network_plugins() );
+		$plugins = array_merge( $plugins, array_keys( (array) get_site_option( 'active_sitewide_plugins', [] ) ) );
 	}
 
 	foreach ( $plugins as $plugin ) {
-		if ( preg_match( '#^countdown-time-(pro|premium)/#', plugin_basename( $plugin ) ) ) {
+		// Only a Pro that is still installed counts: a deleted one can stay in the list until the Plugins screen loads
+		if ( is_string( $plugin ) && preg_match( '#^countdown-time-(pro|premium)/#', $plugin ) && file_exists( dirname( plugin_dir_path( __FILE__ ) ) . '/' . $plugin ) ) {
 			return true;
 		}
 	}
@@ -39,22 +40,20 @@ $ctb_pro_is_active = static function () {
 };
 
 if ( function_exists( 'ctb_fs' ) || $ctb_pro_is_active() ) {
-	if ( function_exists( 'ctb_fs' ) ) {
-		ctb_fs()->set_basename( true, __FILE__ );
-	}
-
+	// Pause only: this plugin doesn't hand itself to Pro's Freemius instance (set_basename), so Pro never treats it as
+	// its own premium file and nothing here changes which plugins are active.
 	add_action( 'admin_notices', static function () {
 		global $pagenow;
 		if ( 'plugins.php' !== $pagenow || ! current_user_can( 'activate_plugins' ) ) {
 			return;
 		}
 		printf(
-			'<div class="notice notice-info"><p>%s</p></div>',
+			'<div class="notice notice-info is-dismissible"><p>%s</p></div>',
 			esc_html__( 'Countdown Timer Pro is active, so the free Countdown Timer plugin is paused. Pro includes everything it does, so you can deactivate the free plugin.', 'countdown-time' )
 		);
 	} );
 }else{
-	define( 'CTB_VERSION', '1.4.0' ); // A fixed version, so browsers cache the assets until the plugin is updated
+	define( 'CTB_VERSION', '1.4.1' ); // A fixed version, so browsers cache the assets until the plugin is updated
 	define( 'CTB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'CTB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -174,7 +173,7 @@ if ( function_exists( 'ctb_fs' ) || $ctb_pro_is_active() ) {
 			 * @return void
 			 */
 			public function adminEnqueueScripts( $hook ) {
-				if( strpos( $hook, 'countdown-time' ) ){
+				if ( 'tools_page_countdown-time' === $hook ) { // Only the plugin's own dashboard (Tools > Countdown Timer)
 					wp_enqueue_style( 'ctb-admin-dashboard', CTB_DIR_URL . 'build/admin/dashboard.css', [], CTB_VERSION );
 
 					$asset_file = include CTB_DIR_PATH . 'build/admin/dashboard.asset.php';
@@ -223,3 +222,4 @@ if ( function_exists( 'ctb_fs' ) || $ctb_pro_is_active() ) {
 		new CTBPlugin;
 	}
 }
+unset( $ctb_pro_is_active ); // Only needed while this file loads
