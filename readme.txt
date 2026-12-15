@@ -4,10 +4,10 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, countdown timer blocks, timer, count time, event date
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 Requires PHP: 7.4
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Display your event's date on a timer to your visitor with a countdown timer block
 
@@ -63,6 +63,8 @@ It is very effective in presenting your countdown timer nicely. There are many o
 
 - **Dismiss Button:** Provide a button to dismiss/hide the countdown timer.
 
+- **Custom ID, Class and CSS:** Add your own ID, class and CSS to the countdown timer.
+
 - **Patterns**: Additional patterns for expanding the variety of countdown styles.
 
 - **Shortcode Integration:** Shortcode for flexible use across various locations.
@@ -70,7 +72,7 @@ It is very effective in presenting your countdown timer nicely. There are many o
 
 = How to use =
 - First, install the Countdown Timer plugin
-- Add the Countdown Timer block from the block category called "Widgets" in the Gutenberg editor.
+- Add the Countdown Timer block from the block category called "Countdown Time" in the Gutenberg editor.
 - You can change block settings from the right-side settings sidebar.
 - Enjoy!
 
@@ -157,6 +159,13 @@ Please report security bugs found in the source code of the Countdown Timer plug
 
 == Changelog ==
 
+= 1.4.1 - 15 Dec 2026 =
+* **Fix:** Only the translation template ships. The empty English translation files are gone, so translations come from translate.wordpress.org.
+* **Fix:** While Countdown Timer Pro is active, the free plugin only pauses: it no longer registers itself with Pro's Freemius SDK, and the notice on the Plugins screen can be dismissed.
+* **Improvement:** The dashboard's scripts load only on the plugin's own page.
+* **Improvement:** The settings option of earlier versions is kept for one more release, so an older Countdown Timer Pro still finds your uninstall choice.
+* **Improvement:** Readme: the block's category name, Pro's custom ID, class and CSS, and a secure licence link.
+
 = 1.4.0 - 14 Dec 2026 =
 * **Privacy:** Nothing is loaded from other servers until you allow it. Google Fonts are off by default, the dashboard's logo and images are bundled, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.
 * **New:** Settings page with **Load Google Fonts** and **Delete data on uninstall**, both off by default. Turning on Delete data on uninstall asks you to type DELETE.
@@ -167,6 +176,10 @@ Please report security bugs found in the source code of the Countdown Timer plug
 * **Improvement:** Pro teaser panels and badges are no longer part of the free plugin, and the Black Friday sale page, banner and Plugins-screen link are removed.
 * **Improvement:** Scripts and styles carry the plugin's version, so browsers cache them until you update, and the bundled patterns no longer list unused Google Fonts addresses.
 * **Improvement:** The readme lists every external service the plugin can contact and how to build the plugin from its source.
+
+= 1.3.5 - 02 Dec 2026 =
+* **Improvement:** Admin dashboard and plugin page links updated.
+* **Improvement:** Fix minor issues.
 
 = 1.3.4 - 17 Nov 2026 =
 * **Improvement:** Fix minor issues.

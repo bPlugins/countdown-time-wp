@@ -3,3 +3,4 @@ node_modules
 tests/php/vendor
 tests/php/junit.xml
 tests/php/.phpunit.result.cache
+languages/countdown-time-js.pot
