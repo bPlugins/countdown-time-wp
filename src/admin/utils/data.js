@@ -81,29 +81,19 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
-			version: '1.4.1 - 15 Dec 2026',
-			type: 'update',
-			list: [
-				'<strong>Fix:</strong> Only the translation template ships. The empty English translation files are gone, so translations come from translate.wordpress.org.',
-				'<strong>Fix:</strong> While Countdown Timer Pro is active, the free plugin only pauses: it no longer registers itself with Pro\'s Freemius SDK, and the notice on the Plugins screen can be dismissed.',
-				'<strong>Improvement:</strong> The dashboard\'s scripts load only on the plugin\'s own page.',
-				'<strong>Improvement:</strong> The settings option of earlier versions is kept for one more release, so an older Countdown Timer Pro still finds your uninstall choice.',
-				'<strong>Improvement:</strong> Readme: the block\'s category name, Pro\'s custom ID, class and CSS, and a secure licence link.'
-			]
-		},
-		{
 			version: '1.4.0 - 14 Dec 2026',
 			type: 'security',
 			list: [
 				'<strong>Privacy:</strong> Nothing is loaded from other servers until you allow it. Google Fonts are off by default, the dashboard\'s logo and images are bundled, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.',
 				'<strong>New:</strong> Settings page with <strong>Load Google Fonts</strong> and <strong>Delete data on uninstall</strong>, both off by default. Turning on Delete data on uninstall asks you to type DELETE.',
 				'<strong>Security:</strong> The block\'s style values are checked before they reach the page\'s CSS, and the links on the Plugins screen are escaped.',
-				'<strong>Improvement:</strong> All settings are kept in one place, and your existing settings move over automatically.',
-				'<strong>Improvement:</strong> While Countdown Timer Pro is active, the free plugin pauses itself and says so on the Plugins screen, so the block never loads twice.',
+				'<strong>Improvement:</strong> All settings are kept in one place, and your existing settings move over automatically. The old settings option stays in place for now, so an older Countdown Timer Pro still finds your uninstall choice.',
+				'<strong>Improvement:</strong> While Countdown Timer Pro is active, the free plugin pauses itself, so the block never loads twice, and says so in a notice on the Plugins screen that you can dismiss.',
 				'<strong>Improvement:</strong> Uninstalling keeps your settings unless Delete data on uninstall is on, and never removes Countdown Timer Pro\'s saved timers.',
 				'<strong>Improvement:</strong> Pro teaser panels and badges are no longer part of the free plugin, and the Black Friday sale page, banner and Plugins-screen link are removed.',
-				'<strong>Improvement:</strong> Scripts and styles carry the plugin\'s version, so browsers cache them until you update, and the bundled patterns no longer list unused Google Fonts addresses.',
-				'<strong>Improvement:</strong> The readme lists every external service the plugin can contact and how to build the plugin from its source.'
+				'<strong>Improvement:</strong> Scripts and styles carry the plugin\'s version, so browsers cache them until you update, the dashboard\'s scripts load only on the plugin\'s own page, and the bundled patterns no longer list unused Google Fonts addresses.',
+				'<strong>Improvement:</strong> Only the translation template ships, so translations come from translate.wordpress.org.',
+				'<strong>Improvement:</strong> The readme lists every external service the plugin can contact and how to build the plugin from its source, and names the block\'s category correctly.'
 			]
 		},
 		{
