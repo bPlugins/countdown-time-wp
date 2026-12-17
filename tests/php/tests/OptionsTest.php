@@ -140,31 +140,35 @@ class OptionsTest extends WP_Ajax_UnitTestCase {
 	}
 
 	/**
-	 * uninstall.php deletes ctbOptions and ctb_options only when "Delete data on uninstall" is on and the other edition
-	 * isn't installed. Only Pro (the full Freemius SDK ships) deletes the saved timers (the ctb post type), whenever it
-	 * is uninstalled with the setting on; free never does.
+	 * Uninstalling deletes ctbOptions and ctb_options only when "Delete data on uninstall" is on and the other edition
+	 * isn't installed. Free does it in uninstall.php. Pro has no uninstall.php (it would stop Freemius reporting the
+	 * uninstall) and does it in CTB\Uninstall::run() on Freemius's after_uninstall; only Pro deletes the saved timers
+	 * (the ctb post type), whenever it is uninstalled with the setting on.
 	 */
 	public function test_uninstall() {
-		$uninstall = CTB_DIR_PATH . 'uninstall.php';
-		if ( ! file_exists( $uninstall ) ) {
-			$this->markTestSkipped( 'This build has no uninstall.php.' );
-		}
-		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-			define( 'WP_UNINSTALL_PLUGIN', 'countdown-time/plugin.php' );
+		$is_pro = file_exists( CTB_DIR_PATH . 'vendor/freemius/start.php' );
+		if ( $is_pro ) {
+			$this->assertFileDoesNotExist( CTB_DIR_PATH . 'uninstall.php', 'Pro uninstalls through Freemius, not uninstall.php' );
+			require_once CTB_DIR_PATH . 'includes/Uninstall.php';
+			$uninstall = [ '\\CTB\\Uninstall', 'run' ];
+		} else {
+			if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+				define( 'WP_UNINSTALL_PLUGIN', 'countdown-time/plugin.php' );
+			}
+			$uninstall = function () { include CTB_DIR_PATH . 'uninstall.php'; };
 		}
 		$timer = self::factory()->post->create( [ 'post_type' => 'ctb', 'post_status' => 'publish' ] );
 
 		// Off: everything stays
 		\CTB\Options::updateOptions( [ 'deleteDataOnUninstall' => false, 'googleFonts' => true ] );
-		include $uninstall;
+		call_user_func( $uninstall );
 		$this->assertIsArray( get_option( 'ctbOptions' ), 'Kept while the setting is off' );
-
-		$is_pro = file_exists( CTB_DIR_PATH . 'vendor/freemius/start.php' );
+		$this->assertNotNull( get_post( $timer ), 'Timers kept while the setting is off' );
 
 		// On, the other edition still installed: the shared options stay; Pro still deletes its saved timers
 		\CTB\Options::updateOptions( [ 'deleteDataOnUninstall' => true ] );
 		wp_cache_set( 'plugins', [ '' => [ 'countdown-time-other/plugin.php' => [ 'Name' => 'Countdown Timer', 'TextDomain' => 'countdown-time' ] ] ], 'plugins' );
-		include $uninstall;
+		call_user_func( $uninstall );
 		wp_cache_delete( 'plugins', 'plugins' );
 
 		$this->assertIsArray( get_option( 'ctbOptions' ), 'Kept while the other edition is installed' );
@@ -176,7 +180,7 @@ class OptionsTest extends WP_Ajax_UnitTestCase {
 
 		// On, alone: the options go
 		wp_cache_set( 'plugins', [ '' => [] ], 'plugins' ); // get_plugins(): no other edition installed
-		include $uninstall;
+		call_user_func( $uninstall );
 		wp_cache_delete( 'plugins', 'plugins' );
 
 		$this->assertFalse( get_option( 'ctbOptions' ), 'ctbOptions deleted' );
