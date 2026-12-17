@@ -159,7 +159,7 @@ Please report security bugs found in the source code of the Countdown Timer plug
 
 == Changelog ==
 
-= 1.4.0 - 14 Dec 2026 =
+= 1.4.0 - 19 Dec 2026 =
 * **Privacy:** Nothing is loaded from other servers until you allow it. Google Fonts are off by default, the dashboard's logo and images are bundled, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.
 * **New:** Settings page with **Load Google Fonts** and **Delete data on uninstall**, both off by default. Turning on Delete data on uninstall asks you to type DELETE.
 * **Security:** The block's style values are checked before they reach the page's CSS, and the links on the Plugins screen are escaped.
