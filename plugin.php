@@ -39,20 +39,9 @@ $ctb_pro_is_active = static function () {
 	return false;
 };
 
-if ( function_exists( 'ctb_fs' ) || $ctb_pro_is_active() ) {
-	// Pause only: this plugin doesn't hand itself to Pro's Freemius instance (set_basename), so Pro never treats it as
-	// its own premium file and nothing here changes which plugins are active.
-	add_action( 'admin_notices', static function () {
-		global $pagenow;
-		if ( 'plugins.php' !== $pagenow || ! current_user_can( 'activate_plugins' ) ) {
-			return;
-		}
-		printf(
-			'<div class="notice notice-info is-dismissible"><p>%s</p></div>',
-			esc_html__( 'Countdown Timer Pro is active, so the free Countdown Timer plugin is paused. Pro includes everything it does, so you can deactivate the free plugin.', 'countdown-time' )
-		);
-	} );
-}else{
+// While Pro is active this plugin stays idle, without a notice. It doesn't hand itself to Pro's Freemius instance
+// (set_basename), so Pro never treats it as its own premium file and nothing here changes which plugins are active.
+if ( ! function_exists( 'ctb_fs' ) && ! $ctb_pro_is_active() ) {
 	define( 'CTB_VERSION', '1.4.0' ); // A fixed version, so browsers cache the assets until the plugin is updated
 	define( 'CTB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'CTB_DIR_PATH', plugin_dir_path( __FILE__ ) );
