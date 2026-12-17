@@ -81,7 +81,7 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
-			version: '1.4.0 - 14 Dec 2026',
+			version: '1.4.0 - 19 Dec 2026',
 			type: 'security',
 			list: [
 				'<strong>Privacy:</strong> Nothing is loaded from other servers until you allow it. Google Fonts are off by default, the dashboard\'s logo and images are bundled, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.',
