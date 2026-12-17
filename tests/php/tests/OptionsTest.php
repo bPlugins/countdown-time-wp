@@ -140,8 +140,9 @@ class OptionsTest extends WP_Ajax_UnitTestCase {
 	}
 
 	/**
-	 * uninstall.php deletes ctbOptions and ctb_options only when "Delete data on uninstall" is on. Only Pro (the full
-	 * Freemius SDK ships) deletes the saved timers (the ctb post type); free never does.
+	 * uninstall.php deletes ctbOptions and ctb_options only when "Delete data on uninstall" is on and the other edition
+	 * isn't installed. Only Pro (the full Freemius SDK ships) deletes the saved timers (the ctb post type), whenever it
+	 * is uninstalled with the setting on; free never does.
 	 */
 	public function test_uninstall() {
 		$uninstall = CTB_DIR_PATH . 'uninstall.php';
@@ -158,17 +159,29 @@ class OptionsTest extends WP_Ajax_UnitTestCase {
 		include $uninstall;
 		$this->assertIsArray( get_option( 'ctbOptions' ), 'Kept while the setting is off' );
 
-		// On: the options go, the post stays
+		$is_pro = file_exists( CTB_DIR_PATH . 'vendor/freemius/start.php' );
+
+		// On, the other edition still installed: the shared options stay; Pro still deletes its saved timers
 		\CTB\Options::updateOptions( [ 'deleteDataOnUninstall' => true ] );
+		wp_cache_set( 'plugins', [ '' => [ 'countdown-time-other/plugin.php' => [ 'Name' => 'Countdown Timer', 'TextDomain' => 'countdown-time' ] ] ], 'plugins' );
+		include $uninstall;
+		wp_cache_delete( 'plugins', 'plugins' );
+
+		$this->assertIsArray( get_option( 'ctbOptions' ), 'Kept while the other edition is installed' );
+		if ( $is_pro ) {
+			$this->assertNull( get_post( $timer ), 'Pro deletes its ctb posts even while the free plugin stays' );
+		} else {
+			$this->assertNotNull( get_post( $timer ), 'The free plugin never deletes ctb posts' );
+		}
+
+		// On, alone: the options go
 		wp_cache_set( 'plugins', [ '' => [] ], 'plugins' ); // get_plugins(): no other edition installed
 		include $uninstall;
 		wp_cache_delete( 'plugins', 'plugins' );
 
 		$this->assertFalse( get_option( 'ctbOptions' ), 'ctbOptions deleted' );
 		$this->assertFalse( get_option( 'ctb_options' ), 'ctb_options deleted' );
-		if ( file_exists( CTB_DIR_PATH . 'vendor/freemius/start.php' ) ) {
-			$this->assertNull( get_post( $timer ), 'Pro deletes its ctb posts' );
-		} else {
+		if ( ! $is_pro ) {
 			$this->assertNotNull( get_post( $timer ), 'The ctb posts stay' );
 		}
 	}

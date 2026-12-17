@@ -1,10 +1,10 @@
 import useCountdown from '../../hooks/useCountdown';
-import { getTwoFixed } from '../../utils/functions';
+import { getDestTime, getTwoFixed } from '../../utils/functions';
 
 const CountdownBoxes = ({ attributes, Box, isBackend = false, custom = {} }) => {
-	const { destDate, boxIsInline, isLabels, isDays, daysLabel, isHours, hoursLabel, isMinutes, minutesLabel, isSeconds, secondsLabel, isSep } = attributes;
+	const { boxIsInline, isLabels, isDays, daysLabel, isHours, hoursLabel, isMinutes, minutesLabel, isSeconds, secondsLabel, isSep } = attributes;
 
-	const destTime = new Date(destDate).getTime();
+	const destTime = getDestTime(attributes);
 	const { days, hours, minutes, seconds } = useCountdown(destTime, isDays, isHours, isMinutes);
 
 	// Classes

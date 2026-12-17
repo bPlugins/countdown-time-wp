@@ -161,7 +161,7 @@ const Settings = ({ attributes, setAttributes }) => {
 							</PanelRow>
 
 							<Label>{__('Size:', 'countdown-time')}</Label>
-							<RangeControl value={sepSize} onChange={val => setAttributes({ sepSize: val })} min={0} max={160} step={1} allowReset={true} resetFallbackValue={48} initialPosition={48} />
+							<RangeControl value={sepSize} onChange={val => setAttributes({ sepSize: val })} min={0} max={160} step={1} allowReset={true} resetFallbackValue={52} initialPosition={52} />
 
 							<ColorControl label={__('Color:', 'countdown-time')} value={sepColor} onChange={val => setAttributes({ sepColor: val })} defaultColor={primaryColor} />
 						</>}

@@ -163,6 +163,9 @@ Please report security bugs found in the source code of the Countdown Timer plug
 * **Privacy:** Nothing is loaded from other servers until you allow it. Google Fonts are off by default, the dashboard's logo and images are bundled, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.
 * **New:** Settings page with **Load Google Fonts** and **Delete data on uninstall**, both off by default. Turning on Delete data on uninstall asks you to type DELETE.
 * **Security:** The block's style values are checked before they reach the page's CSS, and the links on the Plugins screen are escaped.
+* **Fix:** The countdown ends at the same moment for every visitor: the date you pick is read in the site's timezone (Settings > General), not in each visitor's own timezone.
+* **Fix:** The countdown also starts when a speed plugin loads the page's scripts late (delay JS, load on interaction).
+* **Fix:** Separator Size's reset button goes back to the default size, 52.
 * **Improvement:** All settings are kept in one place, and your existing settings move over automatically. The old settings option stays in place for now, so an older Countdown Timer Pro still finds your uninstall choice.
 * **Improvement:** While Countdown Timer Pro is active, the free plugin pauses itself, so the block never loads twice, and says so in a notice on the Plugins screen that you can dismiss.
 * **Improvement:** Uninstalling keeps your settings unless Delete data on uninstall is on, and never removes Countdown Timer Pro's saved timers.
