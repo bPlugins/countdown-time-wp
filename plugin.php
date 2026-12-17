@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Countdown Timer
  * Description: Display your events date into a timer to your visitor with countdown time block
- * Version: 1.4.1
+ * Version: 1.4.0
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Plugin URI: https://bplugins.com/products/countdown-time/
@@ -53,7 +53,7 @@ if ( function_exists( 'ctb_fs' ) || $ctb_pro_is_active() ) {
 		);
 	} );
 }else{
-	define( 'CTB_VERSION', '1.4.1' ); // A fixed version, so browsers cache the assets until the plugin is updated
+	define( 'CTB_VERSION', '1.4.0' ); // A fixed version, so browsers cache the assets until the plugin is updated
 	define( 'CTB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'CTB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
