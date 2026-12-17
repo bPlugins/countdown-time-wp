@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T10:18:29+00:00\n"
+"POT-Creation-Date: 2026-12-17T11:27:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: countdown-time\n"
@@ -2116,12 +2116,12 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "Control layout direction and single styles"
+msgid "Professionally showcase your countdown timer. This plugin adds a new block in the Block Editor by which you can create a professional-looking countdown timer block!"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "Professionally showcase your countdown timer. This plugin adds a new block in the Block Editor by which you can create a professional-looking countdown timer block!"
+msgid "Control layout direction and single styles"
 msgstr ""
 
 #: build/index.js:1

@@ -62,7 +62,7 @@ class BlocksTest extends WP_UnitTestCase {
 		$attributes = $this->dataAttr( $html, 'data-attributes' );
 		$this->assertSame( 'default', $attributes['layout'] );
 		$this->assertTrue( $attributes['isDays'] );
-		$this->assertSame( '', $this->dataAttr( $html, 'data-content' ) );
+		$this->assertStringNotContainsString( 'data-content', $html, 'Expired content is a Pro feature' );
 	}
 
 	/**
@@ -74,6 +74,25 @@ class BlocksTest extends WP_UnitTestCase {
 
 		$this->assertTrue( wp_script_is( 'ctb-countdown-time-view-script', 'enqueued' ) );
 		$this->assertStringContainsString( 'build/view.js', wp_scripts()->registered['ctb-countdown-time-view-script']->src );
+	}
+
+	/**
+	 * The date picker saves the site's local time without a timezone. render.php turns it into one moment
+	 * (destTime, in ms) in the site's timezone, so every visitor counts down to the same time; a date with
+	 * its own timezone keeps it.
+	 */
+	public function test_end_time_uses_the_site_timezone() {
+		update_option( 'timezone_string', 'America/New_York' );
+
+		$local = $this->dataAttr( $this->render( [ 'destDate' => '2026-12-25T20:00:00' ] ), 'data-attributes' );
+		$utc   = $this->dataAttr( $this->render( [ 'destDate' => '2026-12-25T20:00:00.000Z' ] ), 'data-attributes' );
+		$none  = $this->dataAttr( $this->render( [ 'destDate' => '' ] ), 'data-attributes' );
+
+		update_option( 'timezone_string', '' );
+
+		$this->assertSame( strtotime( '2026-12-26T01:00:00Z' ) * 1000, $local['destTime'], '20:00 in New York is 01:00 UTC' );
+		$this->assertSame( strtotime( '2026-12-25T20:00:00Z' ) * 1000, $utc['destTime'] );
+		$this->assertArrayNotHasKey( 'destTime', $none, 'No date, no end time' );
 	}
 
 	/**
