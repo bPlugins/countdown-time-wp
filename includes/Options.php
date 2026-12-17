@@ -19,7 +19,7 @@ class Options {
 	/**
 	 * Options of earlier versions. ctb_options held delete_data_on_uninstall (Pro) and bfcm_2026_dismissed (free, for a
 	 * sale banner that is gone). The setting is copied into ctbOptions once. The old option stays for one more release,
-	 * so an older copy of the other edition still finds its setting; uninstall.php deletes it with ctbOptions.
+	 * so an older copy of the other edition still finds its setting; uninstalling deletes it with ctbOptions.
 	 */
 	const LEGACY_OPTIONS = [ 'ctb_options' ];
 
