@@ -84,19 +84,17 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '1.4.0 - 19 Dec 2026',
 			type: 'security',
 			list: [
-				'<strong>Privacy:</strong> Nothing is loaded from other servers until you allow it. Google Fonts are off by default, the dashboard\'s logo and images are bundled, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.',
-				'<strong>New:</strong> Settings page with <strong>Load Google Fonts</strong> and <strong>Delete data on uninstall</strong>, both off by default. Turning on Delete data on uninstall asks you to type DELETE.',
-				'<strong>Security:</strong> The block\'s style values are checked before they reach the page\'s CSS, and the links on the Plugins screen are escaped.',
-				'<strong>Fix:</strong> The countdown ends at the same moment for every visitor: the date you pick is read in the site\'s timezone (Settings &gt; General), not in each visitor\'s own timezone.',
-				'<strong>Fix:</strong> The countdown also starts when a speed plugin loads the page\'s scripts late (delay JS, load on interaction).',
-				'<strong>Fix:</strong> Separator Size\'s reset button goes back to the default size, 52.',
-				'<strong>Improvement:</strong> All settings are kept in one place, and your existing settings move over automatically. The old settings option stays in place for now, so an older Countdown Timer Pro still finds your uninstall choice.',
-				'<strong>Improvement:</strong> While Countdown Timer Pro is active, the free plugin pauses itself, so the block never loads twice, and says so in a notice on the Plugins screen that you can dismiss.',
-				'<strong>Improvement:</strong> Uninstalling keeps your settings unless Delete data on uninstall is on, and never removes Countdown Timer Pro\'s saved timers.',
-				'<strong>Improvement:</strong> Pro teaser panels and badges are no longer part of the free plugin, and the Black Friday sale page, banner and Plugins-screen link are removed.',
-				'<strong>Improvement:</strong> Scripts and styles carry the plugin\'s version, so browsers cache them until you update, the dashboard\'s scripts load only on the plugin\'s own page, and the bundled patterns no longer list unused Google Fonts addresses.',
-				'<strong>Improvement:</strong> Only the translation template ships, so translations come from translate.wordpress.org.',
-				'<strong>Improvement:</strong> The readme lists every external service the plugin can contact and how to build the plugin from its source, and names the block\'s category correctly.'
+				'<strong>Privacy:</strong> Nothing loads from other servers until you allow it. Google Fonts are off by default, and the dashboard and Pricing pages use bundled data.',
+				'<strong>New:</strong> Settings page with <strong>Load Google Fonts</strong> and <strong>Delete data on uninstall</strong>, both off by default.',
+				'<strong>Security:</strong> Block style values are checked and the Plugins-screen links are escaped.',
+				'<strong>Fix:</strong> The countdown ends at the same moment for every visitor, using the site\'s timezone.',
+				'<strong>Fix:</strong> The countdown starts even when a speed plugin loads scripts late.',
+				'<strong>Fix:</strong> Separator Size resets to its default, 52.',
+				'<strong>Improvement:</strong> All settings live in one option, and existing settings move over automatically.',
+				'<strong>Improvement:</strong> The free plugin pauses itself while Countdown Timer Pro is active.',
+				'<strong>Improvement:</strong> Uninstalling deletes data only when Delete data on uninstall is on, and never removes Pro\'s timers.',
+				'<strong>Improvement:</strong> Removed the Pro teasers and the Black Friday sale page, banner and link.',
+				'<strong>Improvement:</strong> Versioned scripts and styles, translation template only, and an updated readme.'
 			]
 		},
 		{

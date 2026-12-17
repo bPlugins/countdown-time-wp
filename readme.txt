@@ -160,19 +160,17 @@ Please report security bugs found in the source code of the Countdown Timer plug
 == Changelog ==
 
 = 1.4.0 - 19 Dec 2026 =
-* **Privacy:** Nothing is loaded from other servers until you allow it. Google Fonts are off by default, the dashboard's logo and images are bundled, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.
-* **New:** Settings page with **Load Google Fonts** and **Delete data on uninstall**, both off by default. Turning on Delete data on uninstall asks you to type DELETE.
-* **Security:** The block's style values are checked before they reach the page's CSS, and the links on the Plugins screen are escaped.
-* **Fix:** The countdown ends at the same moment for every visitor: the date you pick is read in the site's timezone (Settings > General), not in each visitor's own timezone.
-* **Fix:** The countdown also starts when a speed plugin loads the page's scripts late (delay JS, load on interaction).
-* **Fix:** Separator Size's reset button goes back to the default size, 52.
-* **Improvement:** All settings are kept in one place, and your existing settings move over automatically. The old settings option stays in place for now, so an older Countdown Timer Pro still finds your uninstall choice.
-* **Improvement:** While Countdown Timer Pro is active, the free plugin pauses itself, so the block never loads twice, and says so in a notice on the Plugins screen that you can dismiss.
-* **Improvement:** Uninstalling keeps your settings unless Delete data on uninstall is on, and never removes Countdown Timer Pro's saved timers.
-* **Improvement:** Pro teaser panels and badges are no longer part of the free plugin, and the Black Friday sale page, banner and Plugins-screen link are removed.
-* **Improvement:** Scripts and styles carry the plugin's version, so browsers cache them until you update, the dashboard's scripts load only on the plugin's own page, and the bundled patterns no longer list unused Google Fonts addresses.
-* **Improvement:** Only the translation template ships, so translations come from translate.wordpress.org.
-* **Improvement:** The readme lists every external service the plugin can contact and how to build the plugin from its source, and names the block's category correctly.
+* **Privacy:** Nothing loads from other servers until you allow it. Google Fonts are off by default, and the dashboard and Pricing pages use bundled data.
+* **New:** Settings page with **Load Google Fonts** and **Delete data on uninstall**, both off by default.
+* **Security:** Block style values are checked and the Plugins-screen links are escaped.
+* **Fix:** The countdown ends at the same moment for every visitor, using the site's timezone.
+* **Fix:** The countdown starts even when a speed plugin loads scripts late.
+* **Fix:** Separator Size resets to its default, 52.
+* **Improvement:** All settings live in one option, and existing settings move over automatically.
+* **Improvement:** The free plugin pauses itself while Countdown Timer Pro is active.
+* **Improvement:** Uninstalling deletes data only when Delete data on uninstall is on, and never removes Pro's timers.
+* **Improvement:** Removed the Pro teasers and the Black Friday sale page, banner and link.
+* **Improvement:** Versioned scripts and styles, translation template only, and an updated readme.
 
 = 1.3.5 - 02 Dec 2026 =
 * **Improvement:** Admin dashboard and plugin page links updated.
