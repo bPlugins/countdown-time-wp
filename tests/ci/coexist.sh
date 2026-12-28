@@ -4,8 +4,8 @@
 #   Pro build:  the plugin as <slug>-pro/, and the free plugin's latest tested build as <slug>/
 # In both load orders: nothing fatal, the block is registered exactly once, and free stays idle while
 # Pro is active (it loads only its main file and the Pro check). With Pro deactivated, free takes over.
-# Countdown Timer: free counts Pro as active when ctb_fs() exists before its main file runs (Pro defines
-# it as it loads) or when a countdown-time-pro/ plugin is in the active list, so free stays idle in both orders.
+# Countdown Timer: free starts on plugins_loaded, after every active plugin has loaded, and stays idle when
+# ctb_fs() exists (Pro defines it as it loads), so it stays idle in both orders.
 #
 #   SLUG=countdown-time MAIN_FILE=plugin.php FREE_BUILD=true BLOCK=ctb/countdown-time bash tests/ci/coexist.sh
 set -uo pipefail

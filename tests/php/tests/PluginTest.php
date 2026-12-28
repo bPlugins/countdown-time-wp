@@ -62,8 +62,8 @@ class PluginTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * When ctb_fs() already exists (Pro, or another copy, loaded first), the main file only hands its
-	 * basename to it and defines nothing: loading it again is harmless.
+	 * When ctb_fs() already exists (Pro, or this plugin already running), the main file starts nothing
+	 * and defines nothing: loading it again is harmless.
 	 */
 	public function test_second_copy_stays_idle() {
 		$this->assertTrue( function_exists( 'ctb_fs' ) );

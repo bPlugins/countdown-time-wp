@@ -96,9 +96,9 @@ jobs:
         working-directory: ${{ env.SLUG }}
         run: npx wp-scripts build --webpack-copy-php
 
-      # Not blocking. There is no lock file, so CI installs newer dependencies than the local build
-      # used and every bundle differs byte for byte; only a file that appears or disappears is
-      # worth a warning (a new block, entry or render.php not built and committed). The content
+      # Not blocking. package-lock.json pins the dependencies, but webpack module ids hash module paths
+      # (locally node_modules is a link to a shared folder), so bundles can still differ byte for byte;
+      # only a file that appears or disappears is worth a warning (a new block, entry or render.php not built and committed). The content
       # differences go to the run summary.
       - name: Compare with the committed build/
         working-directory: ${{ env.SLUG }}

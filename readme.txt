@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, countdown timer blocks, timer, count time, event date
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -63,7 +63,7 @@ It is very effective in presenting your countdown timer nicely. There are many o
 
 - **Dismiss Button:** Provide a button to dismiss/hide the countdown timer.
 
-- **Custom ID, Class and CSS:** Add your own ID, class and CSS to the countdown timer.
+- **Custom ID and CSS:** Add your own ID and CSS to the countdown timer.
 
 - **Patterns**: Additional patterns for expanding the variety of countdown styles.
 
@@ -158,6 +158,20 @@ Please report security bugs found in the source code of the Countdown Timer plug
 
 
 == Changelog ==
+
+= 1.4.1 - 29 Dec 2026 =
+* **Security:** A block's ID can no longer add CSS to the rest of the page, and block settings stay text when the page reads them.
+* **Fix:** The "confirm your email" notice of the usage-tracking opt-in can be closed.
+* **Fix:** One countdown with broken settings no longer stops the others on the page.
+* **Improvement:** A rising-arrow icon replaces the crown on the notes about Countdown Timer Pro, and Feature Comparison rows carry no Pro tags.
+* **Improvement:** The Pricing and Feature Comparison pages are part of the plugin, with their plan data bundled.
+* **Improvement:** Freemius Lite SDK 2.3.5: deleting the plugin also removes the opt-in data it stored.
+* **Improvement:** The countdown's CSS classes carry the plugin's ctb prefix. The old names stay, so custom CSS written for them keeps working.
+* **Improvement:** The plugin checks for Countdown Timer Pro once all plugins have loaded.
+* **Improvement:** The translation template lists only strings the plugin shows.
+* **Improvement:** Immer 11.2.26, and package-lock.json pins every build tool, so the build can be reproduced.
+* **Improvement:** The readme names bpl-tools 3.2.0 and each bundled library's version, and says who sees the documentation links.
+* **Improvement:** The readme names api.freemius.com, used when another plugin's full Freemius SDK takes over usage tracking, and no longer sells custom classes or animation.
 
 = 1.4.0 - 19 Dec 2026 =
 * **Privacy:** Nothing loads from other servers until you allow it. Google Fonts are off by default, and the dashboard and Pricing pages use bundled data.
@@ -291,11 +305,14 @@ Off by default. Fonts load from Google only after an administrator turns on **Lo
 * **Terms of service:** https://developers.google.com/fonts/terms
 * **Privacy policy:** https://policies.google.com/privacy
 
-= Usage tracking (Freemius Lite: wp.freemius.com and api.bplugins.com) =
-Optional and off by default. After activation an administrator sees an opt-in screen; nothing about your site is sent if they click **Skip**. They can opt out later from the plugin's row on the Plugins screen.
+= Usage tracking (Freemius Lite: wp.freemius.com and api.bplugins.com, or api.freemius.com) =
+Optional and off by default. After activation an administrator sees an opt-in screen; nothing about your site is sent if they click **Skip**. They can change the tracking permissions or opt out later from the plugin's row on the Plugins screen.
 
-* **When:** Only after an administrator clicks **Allow & Continue** on the opt-in screen. Their browser then sends the opt-in to wp.freemius.com. From then on your web server contacts api.bplugins.com (which passes it on to Freemius, the service bPlugins sells the Pro plugin through) right after the opt-in, each time the plugin is activated or deactivated, and when an administrator changes the tracking permissions or opts out.
-* **Data sent:** With the opt-in: the administrator's name and email address, the site's name, site address and admin address, the WordPress, PHP, plugin and SDK versions, an anonymous ID for the site, and whether they allowed marketing emails. With each activation, deactivation, permissions change or opt-out: the site address, the plugin and SDK versions, the anonymous ID and the site's Freemius install ID and access keys.
+* **When:** Only after an administrator clicks **Allow & Continue** on the opt-in screen. Their browser then sends the opt-in to wp.freemius.com. From then on your web server contacts api.bplugins.com (which passes it on to Freemius, the service bPlugins sells the Pro plugin through): once right after the opt-in, to load the Freemius account that was just created; each time the plugin is activated or deactivated, while sharing diagnostic info is allowed; and when an administrator changes the tracking permissions or opts out from the plugin's row on the Plugins screen.
+* **Data sent:** With the opt-in: the administrator's first and last name and email address; the site's name, address and language; the WordPress, PHP, plugin and SDK versions; the plugin's slug, Freemius ID and public key; whether the plugin is the premium version and active, and whether the site runs on localhost; an anonymous ID for the site; the address in the site's admin that Freemius sends the administrator back to; and two permission choices: diagnostic info allowed, list of plugins and themes not allowed (that list is never sent). Right after the opt-in: the Freemius user ID and its access keys; the account details that come back are stored in the site's database. With each activation: the site address, name and language, the WordPress, PHP, plugin and SDK versions, and the anonymous ID. With each deactivation: the anonymous ID, the site address and the SDK version. With a permissions change or opt-out: the new choice, the site address and the SDK version. Each activation, deactivation, permissions change and opt-out also carries the site's Freemius install ID and its access keys, which identify the site to the service.
+* **When another plugin includes the full Freemius SDK:** if another active plugin on your site loads the full Freemius SDK, this plugin uses that SDK instead of Freemius Lite. Nothing changes before the opt-in: nothing is sent. After an administrator opts in, your web server sends the opt-in and the data above directly to api.freemius.com instead of api.bplugins.com, and also contacts api.freemius.com when the plugin is activated, deactivated, updated or deleted, and once a day to keep the site's data in sync. The list of your plugins and themes is not sent.
+* **Opting out:** Opting out takes effect on your site at once, even if api.bplugins.com cannot be reached. Once sharing diagnostic info is off, activations and deactivations are no longer reported.
+* **Deleting the plugin:** removes the opt-in data the plugin stored on your site and sends nothing.
 * **Opt-in screen:** it uses only images bundled with the plugin, so opening it contacts no other site.
 * **Terms of service:** https://bplugins.com/terms-of-service/ and https://freemius.com/terms/
 * **Privacy policy:** https://bplugins.com/privacy-policy/ and https://freemius.com/privacy/
@@ -311,7 +328,7 @@ Processes the purchase when you buy the Pro plugin. The buy buttons on the **Pri
 = Demo and documentation site (ctb.bplugins.com) =
 The **Demos** page and the help links of the plugin's dashboard and block settings link to demos and documentation. The plugin itself loads nothing from this site; a link opens it in a new browser tab.
 
-* **When:** Only when an administrator clicks a demo or documentation link.
+* **When:** Only when someone clicks a demo or documentation link: administrators on the plugin's dashboard, and anyone who can edit posts in the block settings' Help panel.
 * **Data sent:** The browser opens the page, so the site receives the IP address and browser details. Nothing from your site is sent.
 * **Terms of service:** https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://bplugins.com/privacy-policy/
@@ -323,14 +340,14 @@ The JavaScript and CSS in the `build` folder are compiled. Their human-readable 
 
 * **Plugin source code:** [https://github.com/bPlugins/countdown-time-wp](https://github.com/bPlugins/countdown-time-wp)
 * **Source of each release:** every release from 1.4.0 on has a [tag](https://github.com/bPlugins/countdown-time-wp/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.0.0](https://github.com/bPlugins/bpl-tools/tree/v3.0.0)
-* **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.2](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.2). Its `src` folder holds the source of `vendor/freemius-lite/build`.
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.0](https://github.com/bPlugins/bpl-tools/tree/v3.2.0)
+* **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.5](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.5). Its `src` folder holds the source of `vendor/freemius-lite/build`.
 
 To build it yourself, with Node.js 20.19 or later:
 
 1. Download or clone both repositories above, at the tag of this version for the plugin and the named version for `bpl-tools`, and put the `countdown-time` and `bpl-tools` folders side by side in the same parent folder.
 2. In `bpl-tools`, run `npm install --legacy-peer-deps`.
-3. In `countdown-time`, run `npm install`, then `npm run build`.
+3. In `countdown-time`, run `npm ci`, which installs the exact versions in `package-lock.json` (it is in the plugin's repository and in each release tag, next to `package.json`), then `npm run build`.
 4. The compiled files are written to `build`.
 
 You can also report bugs and contribute on GitHub.
@@ -344,22 +361,25 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **Source:** [https://bplugins.com/](https://bplugins.com/)
 * **GitHub:** [https://github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
 * **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
+* **Version:** 2.3.5 – [https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.5](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.5)
 * **Purpose:** Provides an opt-in consent form for usage tracking and analytics to help improve the plugin. No data is sent before explicit user consent.
-* **External Services:** Communicates with `api.bplugins.com` (activation events) and `wp.freemius.com` (opt-in processing) only after user opt-in; see "Usage tracking" under External services above.
+* **External Services:** Communicates with `api.bplugins.com` (activation events) and `wp.freemius.com` (opt-in processing) only after user opt-in, or with `api.freemius.com` when it hands over to the full Freemius SDK of another plugin; see "Usage tracking" under External services above.
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* Version: 3.0.0 – https://github.com/bPlugins/bpl-tools/tree/v3.0.0
+* Version: 3.2.0 – https://github.com/bPlugins/bpl-tools/tree/v3.2.0
 * External Services: None of its own in this plugin. The services the dashboard can open are listed under External services above.
 
 = React Router =
 * Source / GitHub: https://github.com/remix-run/react-router
 * License: MIT – https://github.com/remix-run/react-router/blob/main/LICENSE.md
+* Version: 7.18.8, the newest `react-router-dom`. React Router 8 needs React 19, and WordPress ships React 18.
 * Purpose: Page navigation inside the plugin's admin dashboard.
 
 = Immer =
 * Source / GitHub: https://github.com/immerjs/immer
 * License: MIT – https://github.com/immerjs/immer/blob/main/LICENSE
+* Version: 11.2.26
 * Purpose: Immutable state updates in the block settings (bundled through bpl-tools).

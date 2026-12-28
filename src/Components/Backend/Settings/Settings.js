@@ -3,14 +3,23 @@ import { createInterpolateElement } from '@wordpress/element';
 import { AlignmentToolbar, BlockControls, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, ToggleControl, __experimentalUnitControl as UnitControl, DateTimePicker, SelectControl, PanelRow, TabPanel, RangeControl } from '@wordpress/components';
 
-import { Label, Background, ColorControl, Typography, HelpPanel, BBlocksAds, Notice } from '../../../../../bpl-tools/Components';
-import { BorderControl, SpaceControl, ShadowControl } from '../../../../../bpl-tools/Components/Deprecated';
+// Each control from its own file, not the bpl-tools barrel: only what the block uses goes into the bundle and the .pot
+import Label from '../../../../../bpl-tools/Components/Label/Label';
+import Background from '../../../../../bpl-tools/Components/Background/Background';
+import { ColorControl } from '../../../../../bpl-tools/Components/ColorControl/ColorControl';
+import Typography from '../../../../../bpl-tools/Components/Typography/Typography';
+import HelpPanel from '../../../../../bpl-tools/Components/HelpPanel/HelpPanel';
+import BBlocksAds from '../../../../../bpl-tools/Components/Utility/BBlocksAds';
+import BorderControl from '../../../../../bpl-tools/Components/Deprecated/BorderControl/BorderControl';
+import ShadowControl from '../../../../../bpl-tools/Components/Deprecated/ShadowControl/ShadowControl';
+import SpaceControl from '../../../../../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl';
 import { tabController } from '../../../../../bpl-tools/utils/functions';
 import { pxUnit, perUnit, emUnit, remUnit } from '../../../../../bpl-tools/utils/options';
 import { gradient, primaryColor } from '../../../../../bpl-tools/utils/data';
 
 import { generalStyleTabs, layouts, flexPos, sepTypes } from '../../../utils/options';
 import { pluginSlug, pricingUrl } from '../../../utils/data';
+import { upgradeIcon } from '../../../utils/icons';
 
 const Settings = ({ attributes, setAttributes }) => {
 	const { destDate, layout, isResponsive, boxIsInline, boxPosition, isLabels, isDays, isHours, isMinutes, isSeconds, width, background, padding, shadow, alignment, boxBG, boxWidth, boxHeight, boxSpace, boxBorder, boxShadow, digitTypo, digitColor, labelTypo, labelColor, isSep, sepType, sepSize, sepColor } = attributes;
@@ -27,7 +36,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 
 					<PanelBody className='bPlPanelBody' title={__('Countdown Settings', 'countdown-time')}>
-						<Label className='mb5'>{__('Destination Date:', 'countdown-time')}</Label>
+						<Label className='bPlMB5'>{__('Destination Date:', 'countdown-time')}</Label>
 						<DateTimePicker currentDate={destDate} onChange={val => setAttributes({ destDate: val })} is12Hour={true} />
 					</PanelBody>
 
@@ -88,19 +97,19 @@ const Settings = ({ attributes, setAttributes }) => {
 							}} options={layouts} />
 						</PanelRow>
 
-						<ToggleControl className='mt20' label={__('Responsive on Mobile', 'countdown-time')} checked={isResponsive} onChange={val => setAttributes({ isResponsive: val })} />
+						<ToggleControl className='bPlMT20' label={__('Responsive on Mobile', 'countdown-time')} checked={isResponsive} onChange={val => setAttributes({ isResponsive: val })} />
 
-						<ToggleControl className='mt10' label={__('Box Inline?', 'countdown-time')} checked={boxIsInline} onChange={val => setAttributes({ boxIsInline: val })} />
+						<ToggleControl className='bPlMT10' label={__('Box Inline?', 'countdown-time')} checked={boxIsInline} onChange={val => setAttributes({ boxIsInline: val })} />
 
-						<ToggleControl className='mt10' label={__('Show Labels', 'countdown-time')} checked={isLabels} onChange={val => setAttributes({ isLabels: val })} />
+						<ToggleControl className='bPlMT10' label={__('Show Labels', 'countdown-time')} checked={isLabels} onChange={val => setAttributes({ isLabels: val })} />
 
-						<ToggleControl className='mt10' label={__('Show Days', 'countdown-time')} checked={isDays} onChange={val => setAttributes({ isDays: val })} />
+						<ToggleControl className='bPlMT10' label={__('Show Days', 'countdown-time')} checked={isDays} onChange={val => setAttributes({ isDays: val })} />
 
-						<ToggleControl className='mt10' label={__('Show Hours', 'countdown-time')} checked={isHours} onChange={val => setAttributes({ isHours: val })} />
+						<ToggleControl className='bPlMT10' label={__('Show Hours', 'countdown-time')} checked={isHours} onChange={val => setAttributes({ isHours: val })} />
 
-						<ToggleControl className='mt10' label={__('Show Minutes', 'countdown-time')} checked={isMinutes} onChange={val => setAttributes({ isMinutes: val })} />
+						<ToggleControl className='bPlMT10' label={__('Show Minutes', 'countdown-time')} checked={isMinutes} onChange={val => setAttributes({ isMinutes: val })} />
 
-						<ToggleControl className='mt10' label={__('Show Seconds', 'countdown-time')} checked={isSeconds} onChange={val => setAttributes({ isSeconds: val })} />
+						<ToggleControl className='bPlMT10' label={__('Show Seconds', 'countdown-time')} checked={isSeconds} onChange={val => setAttributes({ isSeconds: val })} />
 					</PanelBody>
 				</>}
 
@@ -112,7 +121,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 						<Background label={__('Background:', 'countdown-time')} value={background} onChange={val => setAttributes({ background: val })} defaults={{ color: '#0000' }} />
 
-						<SpaceControl className='mt20' label={__('Padding:', 'countdown-time')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '10px', horizontal: '15px' }} />
+						<SpaceControl className='bPlMT20' label={__('Padding:', 'countdown-time')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '10px', horizontal: '15px' }} />
 
 						<ShadowControl label={__('Shadow:', 'countdown-time')} value={shadow} onChange={val => setAttributes({ shadow: val })} />
 					</PanelBody>
@@ -126,11 +135,11 @@ const Settings = ({ attributes, setAttributes }) => {
 
 						<Background label={__('Background:', 'countdown-time')} value={boxBG} onChange={val => setAttributes({ boxBG: val })} defaults={{ type: 'gradient', color: primaryColor, gradient }} />
 
-						<UnitControl className='mt20' label={__('Width:', 'countdown-time')} labelPosition='left' value={boxWidth} onChange={val => setAttributes({ boxWidth: val })} units={[pxUnit(170), emUnit(10.5), remUnit(10.5)]} isResetValueOnUnitChange={true} />
+						<UnitControl className='bPlMT20' label={__('Width:', 'countdown-time')} labelPosition='left' value={boxWidth} onChange={val => setAttributes({ boxWidth: val })} units={[pxUnit(170), emUnit(10.5), remUnit(10.5)]} isResetValueOnUnitChange={true} />
 
-						<UnitControl className='mt20' label={__('Height:', 'countdown-time')} labelPosition='left' value={boxHeight} onChange={val => setAttributes({ boxHeight: val })} units={[pxUnit(120), emUnit(7.5), remUnit(7.5)]} isResetValueOnUnitChange={true} />
+						<UnitControl className='bPlMT20' label={__('Height:', 'countdown-time')} labelPosition='left' value={boxHeight} onChange={val => setAttributes({ boxHeight: val })} units={[pxUnit(120), emUnit(7.5), remUnit(7.5)]} isResetValueOnUnitChange={true} />
 
-						<UnitControl className='mt20' label={__('Space Between Boxes:', 'countdown-time')} labelPosition='left' value={boxSpace} onChange={val => setAttributes({ boxSpace: val })} units={[pxUnit(30), emUnit(2), remUnit(2)]} isResetValueOnUnitChange={true} />
+						<UnitControl className='bPlMT20' label={__('Space Between Boxes:', 'countdown-time')} labelPosition='left' value={boxSpace} onChange={val => setAttributes({ boxSpace: val })} units={[pxUnit(30), emUnit(2), remUnit(2)]} isResetValueOnUnitChange={true} />
 
 						<BorderControl label={__('Border', 'countdown-time')} value={boxBorder} onChange={val => setAttributes({ boxBorder: val })} defaults={{ radius: '5%' }} />
 
@@ -144,7 +153,7 @@ const Settings = ({ attributes, setAttributes }) => {
 						<ColorControl label={__('Digit Color:', 'countdown-time')} value={digitColor} onChange={val => setAttributes({ digitColor: val })} defaultColor='#fff' />
 
 						{isLabels && <>
-							<Typography className='mt20' label={__('Label Typography:', 'countdown-time')} value={labelTypo} onChange={val => setAttributes({ labelTypo: val })} defaults={{ fontSize: { desktop: 18, tablet: 17, mobile: 16 } }} />
+							<Typography className='bPlMT20' label={__('Label Typography:', 'countdown-time')} value={labelTypo} onChange={val => setAttributes({ labelTypo: val })} defaults={{ fontSize: { desktop: 18, tablet: 17, mobile: 16 } }} />
 
 							<ColorControl label={__('Label Color:', 'countdown-time')} value={labelColor} onChange={val => setAttributes({ labelColor: val })} defaultColor='#fff' />
 						</>}
@@ -171,9 +180,10 @@ const Settings = ({ attributes, setAttributes }) => {
 
 			{/* One plain line on what Pro adds */}
 			<div className='bPlInspectorInfo'>
-				<Notice className='' status='premium' isIcon={true}>
-					{createInterpolateElement(__('<a>Countdown Timer Pro</a> adds content shown when the timer ends, hiding at zero, mobile and tablet visibility, prefix text, a suffix button, separate styles for each box, a dismiss button, custom ID, class and CSS, more patterns and a shortcode.', 'countdown-time'), { a: <a href={pricingUrl} target='_blank' rel='noopener noreferrer' /> })}
-				</Notice>
+				<div className='ctbProNote'>
+					{upgradeIcon}
+					<span>{createInterpolateElement(__('<a>Countdown Timer Pro</a> adds content shown when the timer ends, hiding at zero, mobile and tablet visibility, prefix text, a suffix button, separate styles for each box, a dismiss button, custom ID and CSS, more patterns and a shortcode.', 'countdown-time'), { a: <a href={pricingUrl} target='_blank' rel='noopener noreferrer' /> })}</span>
+				</div>
 			</div>
 		</InspectorControls>
 

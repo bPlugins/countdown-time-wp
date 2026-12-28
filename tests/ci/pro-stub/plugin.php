@@ -5,9 +5,8 @@
  * Version: 0.0.0
  *
  * The free plugin detects Pro the way the real Pro announces itself: Pro defines ctb_fs() (its
- * Freemius instance) when it loads, and the free main file then only calls
- * ctb_fs()->set_basename( true, __FILE__ ) and loads nothing else. This stub defines the same
- * function with an object that accepts that call, and registers nothing.
+ * Freemius instance) when it loads, and the free plugin, which starts on plugins_loaded, then loads
+ * nothing else. This stub defines the same function, and registers nothing.
  *
  * @package CTB
  */

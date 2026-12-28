@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Countdown Timer 1.4.0\n"
+"Project-Id-Version: Countdown Timer 1.4.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/countdown-time\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T14:52:26+00:00\n"
+"POT-Creation-Date: 2026-12-28T06:37:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: countdown-time\n"
@@ -96,157 +96,6 @@ msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
 msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
 msgstr[0] ""
 msgstr[1] ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Get Pro now →"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "See what Pro adds to the free plugin."
-msgstr ""
-
-#. %d: Number of Pro-only features.
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-#, js-format
-msgid "<strong>%d</strong> feature is exclusive to Pro."
-msgid_plural "<strong>%d</strong> features are exclusive to Pro."
-msgstr[0] ""
-msgstr[1] ""
-
-#. %d: Annual savings percentage.
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-#, js-format
-msgid "Save %d%%"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Free forever — all the essentials to get started."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Everything in Free, plus advanced features and priority support."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "forever"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "You Already Have It"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Get Pro →"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Feature breakdown"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Filter features…"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Clear filter"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Feature"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Free"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Pro"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "No features match your search."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Pro only"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Included"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Not included"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Monthly"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "/mo · billed monthly"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Yearly"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "/yr · billed yearly"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Lifetime"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "one-time"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Compare"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Free vs Pro at a glance"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Want the Pro features?"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
-msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
@@ -418,209 +267,6 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:2
 msgid "Active"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Pricing"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Pick the plan that fits your project"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Same on every plan"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Everything you get, on every license"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "14 days money back"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Risk-free purchase"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Lifetime updates"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Plugins updates"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "On every plan"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Priority support"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Get help when you need it"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Secure checkout"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Powered by Freemius"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Can I upgrade my plan later?"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Will I receive updates if I purchase a lifetime license?"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "What happens after my license expires?"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Do you offer refunds?"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Unlimited Sites"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Single Site"
-msgstr ""
-
-#. %d: Number of sites.
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-#, js-format
-msgid "%d Site"
-msgid_plural "%d Sites"
-msgstr[0] ""
-msgstr[1] ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "For agencies & enterprise"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "For solo creators"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "For freelancers"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Most Popular"
-msgstr ""
-
-#. %s: Price per site.
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-#, js-format
-msgid "≈ $%s per site"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Use on every site you build."
-msgstr ""
-
-#. %s: Monthly equivalent price.
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-#, js-format
-msgid "Billed yearly · $%s/mo"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "One-time payment, pay once forever."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Billed monthly, cancel anytime."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "No plans available right now."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Frequently asked questions"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "/mo"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "/yr"
 msgstr ""
 
 #: build/index.js:1
@@ -935,185 +581,6 @@ msgid "Watch quick start · 2 min"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Free Plan"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Upgrade to Pro"
-msgstr ""
-
-#. %s: Background control name, e.g. Background.
-#: build/index.js:1
-msgid "%s Video"
-msgstr ""
-
-#: build/index.js:1
-msgid "Upload Video"
-msgstr ""
-
-#: build/index.js:1
-msgid "Inline Upload"
-msgstr ""
-
-#: build/index.js:1
-msgid "Insert your video link.."
-msgstr ""
-
-#: build/index.js:1
-msgid "Loop"
-msgstr ""
-
-#: build/index.js:1
-msgid "Background"
-msgstr ""
-
-#. %s: Background control name, e.g. Background.
-#: build/index.js:1
-msgid "%s Color"
-msgstr ""
-
-#. %s: Background control name, e.g. Background.
-#: build/index.js:1
-msgid "%s Image"
-msgstr ""
-
-#: build/index.js:1
-msgid "Upload Image"
-msgstr ""
-
-#: build/index.js:1
-msgid "Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "X Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Y Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Attachment"
-msgstr ""
-
-#: build/index.js:1
-msgid "Repeat"
-msgstr ""
-
-#: build/index.js:1
-msgid "Size"
-msgstr ""
-
-#: build/index.js:1
-msgid "Width"
-msgstr ""
-
-#: build/index.js:1
-msgid "Fixed"
-msgstr ""
-
-#: build/index.js:1
-msgid "Scroll"
-msgstr ""
-
-#: build/index.js:1
-msgid "Center Center"
-msgstr ""
-
-#: build/index.js:1
-msgid "Center Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Center Right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Top Center"
-msgstr ""
-
-#: build/index.js:1
-msgid "Top Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Top Right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Bottom Center"
-msgstr ""
-
-#: build/index.js:1
-msgid "Bottom Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Bottom Right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Repeat-X"
-msgstr ""
-
-#: build/index.js:1
-msgid "Repeat-Y"
-msgstr ""
-
-#: build/index.js:1
-msgid "No-Repeat"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Default"
-msgstr ""
-
-#: build/index.js:1
-msgid "Auto"
-msgstr ""
-
-#: build/index.js:1
-msgid "Cover"
-msgstr ""
-
-#: build/index.js:1
-msgid "Contain"
-msgstr ""
-
-#: build/index.js:1
-msgid "Custom"
-msgstr ""
-
-#: build/index.js:1
-msgid "Color"
-msgstr ""
-
-#: build/index.js:1
-msgid "Gradient"
-msgstr ""
-
-#: build/index.js:1
-msgid "Image"
-msgstr ""
-
-#: build/index.js:1
-msgid "Video"
-msgstr ""
-
-#. %d: Button number.
-#: build/index.js:1
-msgid "Button %d"
-msgstr ""
-
-#: build/index.js:1
-msgid "Button Group"
-msgstr ""
-
-#: build/index.js:1
 msgid "Repeat:"
 msgstr ""
 
@@ -1130,11 +597,23 @@ msgid "Clear"
 msgstr ""
 
 #: build/index.js:1
+msgid "Background"
+msgstr ""
+
+#: build/index.js:1
 msgid "Type:"
 msgstr ""
 
 #: build/index.js:1
 msgid "Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Position"
 msgstr ""
 
 #: build/index.js:1
@@ -1146,11 +625,23 @@ msgid "Initial"
 msgstr ""
 
 #: build/index.js:1
+msgid "Scroll"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fixed"
+msgstr ""
+
+#: build/index.js:1
 msgid "Local"
 msgstr ""
 
 #: build/index.js:1
 msgid "No Repeat"
+msgstr ""
+
+#: build/index.js:1
+msgid "Repeat"
 msgstr ""
 
 #: build/index.js:1
@@ -1162,11 +653,32 @@ msgid "Repeat Y"
 msgstr ""
 
 #: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Default"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cover"
+msgstr ""
+
+#: build/index.js:1
+msgid "Auto"
+msgstr ""
+
+#: build/index.js:1
+msgid "Contain"
+msgstr ""
+
+#: build/index.js:1
 msgid "Solid"
 msgstr ""
 
 #: build/index.js:1
-msgid "Edit Content"
+msgid "Gradient"
+msgstr ""
+
+#: build/index.js:1
+msgid "Options"
 msgstr ""
 
 #: build/index.js:1
@@ -1175,6 +687,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Palette"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom"
 msgstr ""
 
 #: build/index.js:1
@@ -1187,18 +703,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Theme Colors"
-msgstr ""
-
-#: build/index.js:1
-msgid "Colors:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Background:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Background Color:"
 msgstr ""
 
 #: build/index.js:1
@@ -1235,38 +739,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Radius:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Image:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Upload"
-msgstr ""
-
-#: build/index.js:1
-msgid "Replace"
-msgstr ""
-
-#: build/index.js:1
-msgid "Remove"
-msgstr ""
-
-#: build/index.js:1
-msgid "Alt Text (Alternative Text):"
-msgstr ""
-
-#: build/index.js:1
-msgid "Select Size:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Edit Image:"
-msgstr ""
-
-#: build/index.js:1
-msgid " Image:"
 msgstr ""
 
 #: build/index.js:1
@@ -1326,51 +798,15 @@ msgid "Space:"
 msgstr ""
 
 #: build/index.js:1
+msgid "Sides"
+msgstr ""
+
+#: build/index.js:1
 msgid "Vertical, Horizontal"
 msgstr ""
 
 #: build/index.js:1
 msgid "Top, Right, Bottom, Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Gradient Type"
-msgstr ""
-
-#: build/index.js:1
-msgid "Linear"
-msgstr ""
-
-#: build/index.js:1
-msgid "Radial"
-msgstr ""
-
-#: build/index.js:1
-msgid "Radial Type"
-msgstr ""
-
-#: build/index.js:1
-msgid "Ellipse"
-msgstr ""
-
-#: build/index.js:1
-msgid "Circle"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add Color"
-msgstr ""
-
-#: build/index.js:1
-msgid "Center X Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Center Y Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Angle"
 msgstr ""
 
 #: build/index.js:1
@@ -1386,223 +822,7 @@ msgid "Other Plugins"
 msgstr ""
 
 #: build/index.js:1
-msgid "Select Icon:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Search & Select Icon"
-msgstr ""
-
-#: build/index.js:1
-msgid "Icon Size:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Color Type:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Icon Color:"
-msgstr ""
-
-#: build/index.js:1
-msgid "All Icons"
-msgstr ""
-
-#: build/index.js:1
-msgid "Icon Library"
-msgstr ""
-
-#: build/index.js:1
-msgid "Filter by name..."
-msgstr ""
-
-#: build/index.js:1
-msgid "Could not load the icons. Please close and reopen the library to try again."
-msgstr ""
-
-#: build/index.js:1
-msgid "Loading icons..."
-msgstr ""
-
-#: build/index.js:1
-msgid "No icons found matching your search."
-msgstr ""
-
-#: build/index.js:1
-msgid "Insert"
-msgstr ""
-
-#: build/index.js:1
-msgid "Duplicate"
-msgstr ""
-
-#: build/index.js:1
-msgid "Item"
-msgstr ""
-
-#. 1: Item label, e.g. Card. 2: Item number.
-#: build/index.js:1
-msgid "%1$s %2$d:"
-msgstr ""
-
-#. %s: Item label, e.g. Slide.
-#: build/index.js:1
-msgid "Add New %s"
-msgstr ""
-
-#: build/index.js:1
-msgid "Loading..."
-msgstr ""
-
-#: build/index.js:1
-msgid "Choose"
-msgstr ""
-
-#: build/index.js:1
-msgid "Paste or type a image URL"
-msgstr ""
-
-#. %s: Media type name, e.g. image.
-#: build/index.js:1
-msgid "Upload %s"
-msgstr ""
-
-#. 1: Media type name, e.g. image.
-#: build/index.js:1
-msgid "Upload a %1$s or paste/write %1$s url to get started."
-msgstr ""
-
-#: build/index.js:1
-msgid "Or"
-msgstr ""
-
-#: build/index.js:1
-msgid "URL"
-msgstr ""
-
-#: build/index.js:1
-msgid "Apply"
-msgstr ""
-
-#: build/index.js:1
 msgid "Enter URL"
-msgstr ""
-
-#: build/index.js:1
-msgid "Normal"
-msgstr ""
-
-#: build/index.js:1
-msgid "Multiply"
-msgstr ""
-
-#: build/index.js:1
-msgid "Screen"
-msgstr ""
-
-#: build/index.js:1
-msgid "Darken"
-msgstr ""
-
-#: build/index.js:1
-msgid "Lighten"
-msgstr ""
-
-#: build/index.js:1
-msgid "Color Dodge"
-msgstr ""
-
-#: build/index.js:1
-msgid "Luminosity"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable"
-msgstr ""
-
-#: build/index.js:1
-msgid "Overlay"
-msgstr ""
-
-#: build/index.js:1
-msgid "Overlay Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Opacity"
-msgstr ""
-
-#: build/index.js:1
-msgid "Blend Mode"
-msgstr ""
-
-#: build/index.js:1
-msgid "CSS Filter"
-msgstr ""
-
-#: build/index.js:1
-msgid "None"
-msgstr ""
-
-#: build/index.js:1
-msgid "Filter"
-msgstr ""
-
-#: build/index.js:1
-msgid "Backdrop Filter"
-msgstr ""
-
-#: build/index.js:1
-msgid "Blur"
-msgstr ""
-
-#: build/index.js:1
-msgid "Brightness"
-msgstr ""
-
-#: build/index.js:1
-msgid "Contrast"
-msgstr ""
-
-#: build/index.js:1
-msgid "Saturation"
-msgstr ""
-
-#: build/index.js:1
-msgid "Hue"
-msgstr ""
-
-#: build/index.js:1
-msgid "Z Index"
-msgstr ""
-
-#: build/index.js:1
-msgid "Select an option"
-msgstr ""
-
-#: build/index.js:1
-msgid "Separator"
-msgstr ""
-
-#: build/index.js:1
-msgid "Height:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add New Shadow"
-msgstr ""
-
-#: build/index.js:1
-msgid "Shadow:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Sort:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Drag and drop to sort"
 msgstr ""
 
 #: build/index.js:1
@@ -1687,6 +907,14 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Line Through"
+msgstr ""
+
+#: build/index.js:1
+msgid "None"
+msgstr ""
+
+#: build/index.js:1
+msgid "Normal"
 msgstr ""
 
 #: build/index.js:1
@@ -1802,7 +1030,15 @@ msgid "Left"
 msgstr ""
 
 #: build/index.js:1
+msgid "Top Right"
+msgstr ""
+
+#: build/index.js:1
 msgid "Top Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Left"
 msgstr ""
 
 #: build/index.js:1
@@ -1827,6 +1063,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Right Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom Left"
 msgstr ""
 
 #: build/index.js:1
@@ -1906,15 +1146,27 @@ msgid "Hide will only work in frontend"
 msgstr ""
 
 #: build/index.js:1
-msgid "Oops! the offers just expired!"
-msgstr ""
-
-#: build/index.js:1
-msgid "But don't worry! we will announce next offer as soon as possible. Stay with us."
-msgstr ""
-
-#: build/index.js:1
 msgid "Label"
+msgstr ""
+
+#: build/index.js:1
+msgid "Responsive on Mobile"
+msgstr ""
+
+#: build/index.js:1
+msgid "Box Inline?"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show Labels"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show Days"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show Hours"
 msgstr ""
 
 #: build/index.js:1
@@ -1947,11 +1199,23 @@ msgid "Box Position:"
 msgstr ""
 
 #: build/index.js:1
+msgid "Background:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Height:"
+msgstr ""
+
+#: build/index.js:1
 msgid "Space Between Boxes:"
 msgstr ""
 
 #: build/index.js:1
 msgid "Border"
+msgstr ""
+
+#: build/index.js:1
+msgid "Shadow:"
 msgstr ""
 
 #: build/index.js:1
@@ -1975,11 +1239,15 @@ msgid "Label Color:"
 msgstr ""
 
 #: build/index.js:1
+msgid "Separator"
+msgstr ""
+
+#: build/index.js:1
 msgid "Show Separator"
 msgstr ""
 
 #: build/index.js:1
-msgid "<a>Countdown Timer Pro</a> adds content shown when the timer ends, hiding at zero, mobile and tablet visibility, prefix text, a suffix button, separate styles for each box, a dismiss button, custom ID, class and CSS, more patterns and a shortcode."
+msgid "<a>Countdown Timer Pro</a> adds content shown when the timer ends, hiding at zero, mobile and tablet visibility, prefix text, a suffix button, separate styles for each box, a dismiss button, custom ID and CSS, more patterns and a shortcode."
 msgstr ""
 
 #: build/index.js:1
@@ -2015,28 +1283,154 @@ msgid "Layout:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Responsive on Mobile"
-msgstr ""
-
-#: build/index.js:1
-msgid "Box Inline?"
-msgstr ""
-
-#: build/index.js:1
-msgid "Show Labels"
-msgstr ""
-
-#: build/index.js:1
-msgid "Show Days"
-msgstr ""
-
-#: build/index.js:1
-msgid "Show Hours"
+#: build/admin/dashboard.js:2
+msgid "See what Countdown Timer Pro adds to the free plugin."
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "See what Countdown Timer Pro adds to the free plugin."
+msgid "Want the Pro features?"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "See what Pro adds to the free plugin."
+msgstr ""
+
+#. %d: Number of Pro-only features.
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+#, js-format
+msgid "<strong>%d</strong> feature is exclusive to Pro."
+msgid_plural "<strong>%d</strong> features are exclusive to Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+#. %d: Annual savings percentage.
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+#, js-format
+msgid "Save %d%%"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Free forever — all the essentials to get started."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Everything in Free, plus advanced features and priority support."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "forever"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "You Already Have It"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Get Pro →"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Feature breakdown"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Filter features…"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Clear filter"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Feature"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Free"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Pro"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "No features match your search."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Included"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Not included"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Monthly"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "/mo · billed monthly"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Yearly"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "/yr · billed yearly"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Lifetime"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "one-time"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Compare"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Get Pro now →"
 msgstr ""
 
 #: build/index.js:1
@@ -2086,42 +1480,230 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "Animated Countdown for Events or Launches"
+msgid "Pricing"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "View More Changelogs"
+msgid "Pick the plan that fits your project"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "Show content when the timer expires"
+msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "Toggle visibility on mobile and tablet"
+msgid "Same on every plan"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "Add prefix text and suffix buttons"
+msgid "Everything you get, on every license"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "Typography and colors for the prefix text and suffix button"
+msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "Control layout direction and single styles"
+msgid "14 days money back"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Risk-free purchase"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Lifetime updates"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Plugins updates"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "On every plan"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Priority support"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Get help when you need it"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Secure checkout"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Powered by Freemius"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Can I upgrade my plan later?"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Will I receive updates if I purchase a lifetime license?"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "What happens after my license expires?"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Do you offer refunds?"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Unlimited Sites"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Single Site"
+msgstr ""
+
+#. %d: Number of sites.
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+#, js-format
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "For agencies & enterprise"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "For solo creators"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "For freelancers"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Most Popular"
+msgstr ""
+
+#. %s: Price per site.
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+#, js-format
+msgid "≈ $%s per site"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Use on every site you build."
+msgstr ""
+
+#. %s: Monthly equivalent price.
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+#, js-format
+msgid "Billed yearly · $%s/mo"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "One-time payment, pay once forever."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Billed monthly, cancel anytime."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "No plans available right now."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Frequently asked questions"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "/mo"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "/yr"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Free Plan"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Build urgency for events and launches"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
 msgid "Professionally showcase your countdown timer. This plugin adds a new block in the Block Editor by which you can create a professional-looking countdown timer block!"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "View More Changelogs"
 msgstr ""
 
 #: build/index.js:1
@@ -2336,7 +1918,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "Animation"
+msgid "Responsive"
 msgstr ""
 
 #: build/index.js:1
@@ -2467,7 +2049,7 @@ msgid "Google Fonts are off. Nothing is loaded from Google."
 msgstr ""
 
 #: includes/Patterns.php:32
-#: plugin.php:154
+#: plugin.php:144
 msgid "Countdown Time"
 msgstr ""
 
@@ -2494,7 +2076,7 @@ msgstr ""
 msgid "Countdown Time 5"
 msgstr ""
 
-#: plugin.php:120
+#: plugin.php:110
 msgid "Help & Demos"
 msgstr ""
 

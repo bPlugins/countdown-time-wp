@@ -1,0 +1,5 @@
+// The rising arrow is a filled icon; the bpl-tools style for this slot draws an outline
+.bPlDashboardWelcomeOverview .ghostBtn.ctbUpgradeLink svg:first-child {
+	fill: currentColor;
+	stroke: none;
+}

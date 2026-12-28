@@ -18,6 +18,9 @@ export const countdownIcon = (size = 24) => <svg xmlns='http://www.w3.org/2000/s
 	<circle cx={403.033} cy={327.362} r={8} />
 </svg>;
 
-export const closeIcon = <svg className='countdownClose' xmlns='http://www.w3.org/2000/svg' width={22} height={22} viewBox='0 0 512 512'>
+export const closeIcon = <svg className='ctbCountdownClose countdownClose' xmlns='http://www.w3.org/2000/svg' width={22} height={22} viewBox='0 0 512 512'>
 	<path d='M256,31C131.7,31,31,131.7,31,256s100.7,225,225,225s225-100.7,225-225S380.3,31,256,31z M366.3,315.1 c4.3,4.3,4.3,11.2,0,15.4l-35.9,35.8c-4.3,4.3-11.2,4.3-15.4,0l-59-59.5l-59.1,59.5c-4.3,4.3-11.2,4.3-15.4,0l-35.8-35.9 c-4.3-4.3-4.3-11.2,0-15.4l59.5-59l-59.5-59.1c-4.3-4.3-4.3-11.2,0-15.4l35.9-35.9c4.3-4.3,11.2-4.3,15.4,0l59,59.6l59.1-59.5 c4.3-4.3,11.2-4.3,15.4,0l35.9,35.9c4.3,4.3,4.3,11.2,0,15.4l-59.6,59L366.3,315.1z' />
 </svg>;
+
+// Rising arrow for the notes on what Countdown Timer Pro adds (no crown or lock in the free plugin)
+export const upgradeIcon = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640' fill='currentColor' aria-hidden='true' focusable='false'><path d='M416 224C398.3 224 384 209.7 384 192C384 174.3 398.3 160 416 160L576 160C593.7 160 608 174.3 608 192L608 352C608 369.7 593.7 384 576 384C558.3 384 544 369.7 544 352L544 269.3L374.6 438.7C362.1 451.2 341.8 451.2 329.3 438.7L224 333.3L86.6 470.6C74.1 483.1 53.8 483.1 41.3 470.6C28.8 458.1 28.8 437.8 41.3 425.3L201.3 265.3C213.8 252.8 234.1 252.8 246.6 265.3L352 370.7L498.7 224L416 224z' /></svg>;
