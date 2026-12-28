@@ -13,7 +13,7 @@ export const dashboardInfo = (info) => {
 
 	return {
 		name: 'Countdown Timer',
-		displayName: `Countdown Timer - ${__('Animated Countdown for Events or Launches', 'countdown-time')}`,
+		displayName: `Countdown Timer - ${__('Build urgency for events and launches', 'countdown-time')}`,
 		description: __('Professionally showcase your countdown timer. This plugin adds a new block in the Block Editor by which you can create a professional-looking countdown timer block!', 'countdown-time'),
 		slug,
 		version,
@@ -50,7 +50,7 @@ export const dashboardInfo = (info) => {
 }
 
 export const welcomeInfo = (adminUrl) => ({
-	keywords: [__('Countdown', 'countdown-time'), __('Timer', 'countdown-time'), __('Animation', 'countdown-time'), __('Layout', 'countdown-time')],
+	keywords: [__('Countdown', 'countdown-time'), __('Timer', 'countdown-time'), __('Responsive', 'countdown-time'), __('Layout', 'countdown-time')],
 	keywordsLabel: __('Features', 'countdown-time'),
 	gettingStarted: {
 		tabs: [
@@ -80,6 +80,24 @@ export const welcomeInfo = (adminUrl) => ({
 		]
 	},
 	changelogs: [
+		{
+			version: '1.4.1 - 29 Dec 2026',
+			type: 'security',
+			list: [
+				'<strong>Security:</strong> A block\'s ID can no longer add CSS to the rest of the page, and block settings stay text when the page reads them.',
+				'<strong>Fix:</strong> The "confirm your email" notice of the usage-tracking opt-in can be closed.',
+				'<strong>Fix:</strong> One countdown with broken settings no longer stops the others on the page.',
+				'<strong>Improvement:</strong> A rising-arrow icon replaces the crown on the notes about Countdown Timer Pro, and Feature Comparison rows carry no Pro tags.',
+				'<strong>Improvement:</strong> The Pricing and Feature Comparison pages are part of the plugin, with their plan data bundled.',
+				'<strong>Improvement:</strong> Freemius Lite SDK 2.3.5: deleting the plugin also removes the opt-in data it stored.',
+				'<strong>Improvement:</strong> The countdown\'s CSS classes carry the plugin\'s ctb prefix. The old names stay, so custom CSS written for them keeps working.',
+				'<strong>Improvement:</strong> The plugin checks for Countdown Timer Pro once all plugins have loaded.',
+				'<strong>Improvement:</strong> The translation template lists only strings the plugin shows.',
+				'<strong>Improvement:</strong> Immer 11.2.26, and package-lock.json pins every build tool, so the build can be reproduced.',
+				'<strong>Improvement:</strong> The readme names bpl-tools 3.2.0 and each bundled library\'s version, and says who sees the documentation links.',
+				'<strong>Improvement:</strong> The readme names api.freemius.com, used when another plugin\'s full Freemius SDK takes over usage tracking, and no longer sells custom classes or animation.'
+			]
+		},
 		{
 			version: '1.4.0 - 19 Dec 2026',
 			type: 'security',
@@ -159,14 +177,7 @@ export const welcomeInfo = (adminUrl) => ({
 		}
 	],
 	changelogsLimit: 5,
-	changelogsReadMoreLabel: __('View More Changelogs', 'countdown-time'),
-	proFeatures: [
-		__('Show content when the timer expires', 'countdown-time'),
-		__('Toggle visibility on mobile and tablet', 'countdown-time'),
-		__('Add prefix text and suffix buttons', 'countdown-time'),
-		__('Typography and colors for the prefix text and suffix button', 'countdown-time'),
-		__('Control layout direction and single styles', 'countdown-time')
-	]
+	changelogsReadMoreLabel: __('View More Changelogs', 'countdown-time')
 })
 
 export const demoInfo = {

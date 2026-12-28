@@ -10,7 +10,7 @@
 set -euo pipefail
 
 SHIP=(build includes languages vendor index.php plugin.php readme.txt uninstall.php)   # keep in sync with package.json "zip"
-SOURCE=(src babel.config.js package.json webpack.config.js .eslintrc.js)   # source and build tools: on testing and in the release tag (public), never in the zip
+SOURCE=(src babel.config.js package.json package-lock.json webpack.config.js .eslintrc.js)   # source and build tools: on testing and in the release tag (public), never in the zip
 CI=(.github tests phpcs.xml.dist)                             # workflows + tests ride along; release.yml strips them from the zip
 SRC_BRANCH=development
 DST_BRANCH=testing

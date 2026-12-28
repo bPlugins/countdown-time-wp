@@ -14,7 +14,7 @@
 		// flex-direction: column;
 		position: relative;
 
-		.countdownClose {
+		.ctbCountdownClose {
 			fill: #333;
 			position: absolute;
 			top: 3px;
@@ -25,24 +25,24 @@
 		}
 	}
 
-	.countdownItems {
+	.ctbCountdownItems {
 		display: flex;
 		flex-grow: 1;
 		align-items: center;
 		max-width: 100%;
 
-		.countdownItem {
+		.ctbCountdownItem {
 			display: flex;
 			flex-direction: column;
 			align-items: center;
 			justify-content: center;
 
-			.digit {
+			.ctbDigit {
 				display: block;
 				font-weight: 400;
 			}
 
-			.label {
+			.ctbLabel {
 				text-transform: none;
 				font-style: normal;
 				text-decoration: initial;
@@ -50,24 +50,24 @@
 				display: block;
 			}
 
-			&.inline {
+			&.ctbInline {
 				flex-direction: row;
 				justify-content: center;
 
-				.digit {
+				.ctbDigit {
 					display: flex;
 					flex: 1 1 0%;
 					justify-content: center;
 				}
 
-				.label {
+				.ctbLabel {
 					display: flex;
 					flex: 1 1 0%;
 				}
 			}
 		}
 
-		.separator {
+		.ctbSeparator {
 			position: relative;
 
 			&::before {
@@ -78,23 +78,23 @@
 			}
 		}
 
-		.countdownItem.inline~.separator {
+		.ctbCountdownItem.ctbInline~.ctbSeparator {
 			&::before {
 				transform: translate(-50%, -60%);
 			}
 		}
 	}
 
-	&.transformHidden {
+	&.ctbTransformHidden {
 		transform: translateY(-9999px);
 		opacity: 0;
 	}
 
 	@media (max-width: 575px) {
-		.countdownItems.ctbResponsive {
+		.ctbCountdownItems.ctbResponsive {
 			flex-direction: column;
 
-			.separator {
+			.ctbSeparator {
 				transform: rotate(90deg);
 			}
 		}

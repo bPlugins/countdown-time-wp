@@ -1,1 +1,20 @@
 // Editor-only styles of the block. The shortcode box styles are in Countdown Timer Pro, which has the shortcode.
+
+// The one-line note on what Countdown Timer Pro adds
+.ctbProNote {
+	display: flex;
+	gap: 8px;
+	font-size: 12px;
+	line-height: 1.4;
+	padding: 6px 8px 6px 10px;
+	border-left: 3px solid #4527a4;
+	background: #f3f0fb;
+
+	svg {
+		flex-shrink: 0;
+		width: 15px;
+		height: 15px;
+		margin-top: 2px;
+		color: #4527a4;
+	}
+}

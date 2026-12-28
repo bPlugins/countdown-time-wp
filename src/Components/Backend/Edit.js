@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getDate } from '@wordpress/date';
-import { InnerBlocks, RichText, useBlockProps } from '@wordpress/block-editor';
+import { RichText, useBlockProps } from '@wordpress/block-editor';
 import { Tooltip } from '@wordpress/components';
 
 import useIframeAssetSync from '../../../../bpl-tools/hooks/useIframeAssetSync';
@@ -35,27 +35,7 @@ const Edit = props => {
 		<div {...blockProps} id={blockProps.id}>
 			<Style attributes={attributes} id={blockProps.id} />
 
-			<Countdown attributes={{ ...attributes, destTime }} Box={Box} closeEl={<Tooltip text={__('Hide will only work in frontend', 'countdown-time')} placement='top' position='top'>{closeIcon}</Tooltip>} isBackend={true} custom={{ setAttributes }}>
-				<div className='countdownExpired'>
-					<InnerBlocks template={[
-						['core/heading', {
-							content: __('Oops! the offers just expired!', 'countdown-time'),
-							textAlign: 'center',
-							level: 3,
-							style: {
-								color: { text: '#dc3545' }
-							}
-						}],
-
-						['core/paragraph', {
-							content: __('But don\'t worry! we will announce next offer as soon as possible. Stay with us.', 'countdown-time'),
-							style: {
-								color: { text: '#222' }
-							}
-						}]
-					]} />
-				</div>
-			</Countdown>
+			<Countdown attributes={{ ...attributes, destTime }} Box={Box} closeEl={<Tooltip text={__('Hide will only work in frontend', 'countdown-time')} placement='top' position='top'>{closeIcon}</Tooltip>} isBackend={true} custom={{ setAttributes }} />
 		</div>
 	</>;
 };
@@ -64,8 +44,8 @@ export default Edit;
 const Box = (props) => {
 	const { is, boxClass, digit, isLabels, label, onChange } = props;
 
-	return is && <div className={`countdownItem ${boxClass}`}>
-		<span className='digit'>{digit}</span>
-		{isLabels && <RichText className='label' tagName='span' value={label} onChange={val => onChange(val)} placeholder={__('Label', 'countdown-time')} />}
+	return is && <div className={`ctbCountdownItem countdownItem ${boxClass}`}>
+		<span className='ctbDigit digit'>{digit}</span>
+		{isLabels && <RichText className='ctbLabel label' tagName='span' value={label} onChange={val => onChange(val)} placeholder={__('Label', 'countdown-time')} />}
 	</div>;
 };

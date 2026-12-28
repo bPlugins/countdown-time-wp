@@ -15,7 +15,7 @@
 set -euo pipefail
 
 SHIP=(build includes languages vendor index.php plugin.php readme.txt uninstall.php)   # keep in sync with package.json "zip"
-SOURCE=(src babel.config.js package.json webpack.config.js .eslintrc.js)   # source and build tools: on testing and in the release tag (public), never in the zip
+SOURCE=(src babel.config.js package.json package-lock.json webpack.config.js .eslintrc.js)   # source and build tools: on testing and in the release tag (public), never in the zip
 SRC_BRANCH=development
 TEST_BRANCH=testing
 MAIN_BRANCH=main
