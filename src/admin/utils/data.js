@@ -81,7 +81,7 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
-			version: '1.4.1 - 29 Dec 2026',
+			version: '1.4.1 - 30 Dec 2026',
 			type: 'security',
 			list: [
 				'<strong>Security:</strong> A block\'s ID can no longer add CSS to the rest of the page, and block settings stay text when the page reads them.',
@@ -94,8 +94,8 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Improvement:</strong> The plugin checks for Countdown Timer Pro once all plugins have loaded.',
 				'<strong>Improvement:</strong> The translation template lists only strings the plugin shows.',
 				'<strong>Improvement:</strong> Immer 11.2.26, and package-lock.json pins every build tool, so the build can be reproduced.',
-				'<strong>Improvement:</strong> The readme names bpl-tools 3.2.0 and each bundled library\'s version, and says who sees the documentation links.',
-				'<strong>Improvement:</strong> The readme names api.freemius.com, used when another plugin\'s full Freemius SDK takes over usage tracking, and no longer sells custom classes or animation.'
+				'<strong>Improvement:</strong> The readme names bpl-tools 3.2.1 and each bundled library\'s version, and says who sees the documentation links.',
+				'<strong>Improvement:</strong> The readme names api.freemius.com, used when another plugin\'s full Freemius SDK takes over usage tracking, and the Pro lists no longer sell custom classes, animation, or options WordPress gives every block; Pro demos are marked.'
 			]
 		},
 		{
@@ -214,7 +214,7 @@ export const demoInfo = {
 			title: __('Design', 'countdown-time'),
 			children: [
 				{
-					title: __('Design 1', 'countdown-time'),
+					title: __('Design 1 (Pro)', 'countdown-time'),
 					type: 'iframe',
 					url: 'https://ctb.bplugins.com/demo/design-1/'
 				},
@@ -244,27 +244,27 @@ export const demoInfo = {
 			title: __('Call to Action (CTA)', 'countdown-time'),
 			children: [
 				{
-					title: __('Call to Action 1', 'countdown-time'),
+					title: __('Call to Action 1 (Pro)', 'countdown-time'),
 					type: 'iframe',
 					url: 'https://ctb.bplugins.com/demo/call-to-action-1/'
 				},
 				{
-					title: __('Call to Action 2', 'countdown-time'),
+					title: __('Call to Action 2 (Pro)', 'countdown-time'),
 					type: 'iframe',
 					url: 'https://ctb.bplugins.com/demo/call-to-action-2/'
 				},
 				{
-					title: __('Call to Action 3', 'countdown-time'),
+					title: __('Call to Action 3 (Pro)', 'countdown-time'),
 					type: 'iframe',
 					url: 'https://ctb.bplugins.com/demo/call-to-action-3/'
 				},
 				{
-					title: __('Call to Action 4', 'countdown-time'),
+					title: __('Call to Action 4 (Pro)', 'countdown-time'),
 					type: 'iframe',
 					url: 'https://ctb.bplugins.com/demo/call-to-action-4/'
 				},
 				{
-					title: __('Call to Action 5', 'countdown-time'),
+					title: __('Call to Action 5 (Pro)', 'countdown-time'),
 					type: 'iframe',
 					url: 'https://ctb.bplugins.com/demo/call-to-action-5/'
 				}
@@ -325,7 +325,7 @@ export const productInfo = {
 			features: [
 				{ title: __('Choose from 4 distinct templates for different presentations', 'countdown-time') },
 				{ title: __('Responsive for the mobile devices', 'countdown-time') },
-				{ title: __('Toggle the countdown timer visibility on tablet and mobile devices', 'countdown-time') },
+				{ title: __('Hide on tablet or mobile from the block settings, also on WordPress 6.5 to 6.9', 'countdown-time') },
 				{ title: __('Toggle the visibility of labels, days, hours, minutes, and seconds', 'countdown-time') },
 				{ title: __('Configure width, background, padding, and shadow for the countdown wrapper', 'countdown-time') },
 				{ title: __('Define background, width, height, border, and shadow settings for the countdown boxes', 'countdown-time') },

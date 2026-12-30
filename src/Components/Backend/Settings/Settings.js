@@ -182,7 +182,7 @@ const Settings = ({ attributes, setAttributes }) => {
 			<div className='bPlInspectorInfo'>
 				<div className='ctbProNote'>
 					{upgradeIcon}
-					<span>{createInterpolateElement(__('<a>Countdown Timer Pro</a> adds content shown when the timer ends, hiding at zero, mobile and tablet visibility, prefix text, a suffix button, separate styles for each box, a dismiss button, custom ID and CSS, more patterns and a shortcode.', 'countdown-time'), { a: <a href={pricingUrl} target='_blank' rel='noopener noreferrer' /> })}</span>
+					<span>{createInterpolateElement(__('<a>Countdown Timer Pro</a> adds content shown when the timer ends, hiding at zero, prefix text, a suffix button, separate styles for each box, a dismiss button, a custom ID, more patterns and a shortcode.', 'countdown-time'), { a: <a href={pricingUrl} target='_blank' rel='noopener noreferrer' /> })}</span>
 				</div>
 			</div>
 		</InspectorControls>

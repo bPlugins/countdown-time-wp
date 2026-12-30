@@ -45,9 +45,7 @@ It is very effective in presenting your countdown timer nicely. There are many o
 
 - **Hide at Zero:** Conceal the box when the countdown timer reaches 0.
 
-- **Mobile Visibility:** Toggle visibility of the countdown timer on mobile devices.
-
-- **Tablet Visibility:** Toggle visibility of the countdown timer on tablet devices.
+- **Mobile and Tablet Visibility:** Hide the countdown on phones or tablets from its own settings, also on WordPress 6.5 to 6.9. WordPress 7.0 and later can hide any block by device, this one included.
 
 - **Prefix Text:** Display text before the countdown timer.
 
@@ -63,7 +61,7 @@ It is very effective in presenting your countdown timer nicely. There are many o
 
 - **Dismiss Button:** Provide a button to dismiss/hide the countdown timer.
 
-- **Custom ID and CSS:** Add your own ID and CSS to the countdown timer.
+- **Custom ID and CSS:** Give the countdown your own ID, and add CSS for it from its own settings, also on WordPress versions before 7.2. WordPress 7.2 and later has Additional CSS for every block, this one included.
 
 - **Patterns**: Additional patterns for expanding the variety of countdown styles.
 
@@ -159,7 +157,7 @@ Please report security bugs found in the source code of the Countdown Timer plug
 
 == Changelog ==
 
-= 1.4.1 - 29 Dec 2026 =
+= 1.4.1 - 30 Dec 2026 =
 * **Security:** A block's ID can no longer add CSS to the rest of the page, and block settings stay text when the page reads them.
 * **Fix:** The "confirm your email" notice of the usage-tracking opt-in can be closed.
 * **Fix:** One countdown with broken settings no longer stops the others on the page.
@@ -170,8 +168,8 @@ Please report security bugs found in the source code of the Countdown Timer plug
 * **Improvement:** The plugin checks for Countdown Timer Pro once all plugins have loaded.
 * **Improvement:** The translation template lists only strings the plugin shows.
 * **Improvement:** Immer 11.2.26, and package-lock.json pins every build tool, so the build can be reproduced.
-* **Improvement:** The readme names bpl-tools 3.2.0 and each bundled library's version, and says who sees the documentation links.
-* **Improvement:** The readme names api.freemius.com, used when another plugin's full Freemius SDK takes over usage tracking, and no longer sells custom classes or animation.
+* **Improvement:** The readme names bpl-tools 3.2.1 and each bundled library's version, and says who sees the documentation links.
+* **Improvement:** The readme names api.freemius.com, used when another plugin's full Freemius SDK takes over usage tracking, and the Pro lists no longer sell custom classes, animation, or options WordPress gives every block; Pro demos are marked.
 
 = 1.4.0 - 19 Dec 2026 =
 * **Privacy:** Nothing loads from other servers until you allow it. Google Fonts are off by default, and the dashboard and Pricing pages use bundled data.
@@ -340,7 +338,7 @@ The JavaScript and CSS in the `build` folder are compiled. Their human-readable 
 
 * **Plugin source code:** [https://github.com/bPlugins/countdown-time-wp](https://github.com/bPlugins/countdown-time-wp)
 * **Source of each release:** every release from 1.4.0 on has a [tag](https://github.com/bPlugins/countdown-time-wp/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.0](https://github.com/bPlugins/bpl-tools/tree/v3.2.0)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1)
 * **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.5](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.5). Its `src` folder holds the source of `vendor/freemius-lite/build`.
 
 To build it yourself, with Node.js 20.19 or later:
@@ -369,7 +367,7 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* Version: 3.2.0 – https://github.com/bPlugins/bpl-tools/tree/v3.2.0
+* Version: 3.2.1 – https://github.com/bPlugins/bpl-tools/tree/v3.2.1
 * External Services: None of its own in this plugin. The services the dashboard can open are listed under External services above.
 
 = React Router =
