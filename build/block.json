@@ -14,8 +14,7 @@
   "textdomain": "countdown-time",
   "attributes": {
     "align": {
-      "type": "string",
-      "default": ""
+      "type": "string"
     },
     "destDate": {
       "type": "string",
